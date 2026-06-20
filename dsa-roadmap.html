@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Mastery Roadmap — Java Edition</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1f2d45;
+    --accent: #6366f1;
+    --accent2: #8b5cf6;
+    --gold: #f59e0b;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --cyan: #06b6d4;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --phase0: #6366f1;
+    --phase1: #8b5cf6;
+    --phase2: #06b6d4;
+    --phase3: #10b981;
+    --phase4: #f59e0b;
+    --phase5: #f43f5e;
+    --phase6: #ec4899;
+    --phase7: #3b82f6;
+    --phase8: #84cc16;
+    --phase9: #f97316;
+    --phase10: #14b8a6;
+    --phase11: #a855f7;
+    --phase12: #0ea5e9;
+    --phase13: #ef4444;
+    --phase14: #d97706;
+    --phase15: #7c3aed;
+    --phase16: #be185d;
+    --phase17: #0d9488;
+    --phase18: #2563eb;
+    --phase19: #16a34a;
+    --phase20: #dc2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════ HERO ═══════════════ */
+  .hero {
+    position: relative;
+    padding: 60px 24px 50px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99,102,241,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .hero-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+
+  .orb1 { width: 400px; height: 400px; background: var(--accent); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: var(--accent2); bottom: -80px; right: -80px; animation-delay: 4s; }
+  .orb3 { width: 200px; height: 200px; background: var(--cyan); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 8s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -20px); }
+    66% { transform: translate(-20px, 30px); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a5b4fc;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--emerald);
+    animation: blinkDot 2s ease-in-out infinite;
+  }
+
+  @keyframes blinkDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    position: relative;
+    background: linear-gradient(135deg, #e2e8f0 0%, #a5b4fc 50%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ═══════════════ PROGRESS DASHBOARD ═══════════════ */
+  .dashboard {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+  }
+
+  .dashboard-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .dash-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dash-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .dash-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .dash-value span { color: var(--accent); }
+
+  .progress-bar-wrap {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .progress-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--cyan));
+    border-radius: 100px;
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .level-badge {
+    background: linear-gradient(135deg, var(--gold), #fbbf24);
+    color: #0b0f1a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* ═══════════════ MAIN LAYOUT ═══════════════ */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* ═══════════════ PHASE CARDS ═══════════════ */
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .phase-card:hover {
+    border-color: rgba(99,102,241,0.4);
+  }
+
+  .phase-card.completed {
+    border-color: rgba(16,185,129,0.4);
+  }
+
+  .phase-card.completed .phase-header {
+    background: rgba(16,185,129,0.05);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .phase-header:hover {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .phase-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .phase-number::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: inherit;
+    filter: blur(12px);
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  .phase-info { flex: 1; }
+
+  .phase-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phase-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tag-lc { background: rgba(255,161,22,0.15); color: #fbbf24; }
+  .tag-easy { background: rgba(16,185,129,0.15); color: #34d399; }
+  .tag-medium { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .tag-hard { background: rgba(244,63,94,0.15); color: #fb7185; }
+  .tag-star { background: rgba(139,92,246,0.15); color: #a78bfa; }
+
+  .phase-chevron {
+    color: var(--muted);
+    transition: transform 0.3s;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .phase-card.open .phase-chevron { transform: rotate(180deg); }
+
+  .phase-completion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .mini-progress {
+    width: 80px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .mini-progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+
+  .check-all-btn {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .check-all-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ═══════════════ PHASE BODY ═══════════════ */
+  .phase-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase-card.open .phase-body { display: block; }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 700px) { .section-grid { grid-template-columns: 1fr; } }
+
+  .section-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .section-block.full { grid-column: 1 / -1; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  /* ═══════════════ CHECKLIST ITEMS ═══════════════ */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.15s;
+    line-height: 1.4;
+  }
+
+  .check-item:hover { background: rgba(255,255,255,0.04); }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 10px;
+  }
+
+  .check-item.done .check-box {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: white;
+  }
+
+  .check-item.done .check-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .check-text {
+    font-size: 13px;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  /* ═══════════════ PROBLEM CARDS ═══════════════ */
+  .problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .problem-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .problem-item:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: var(--border);
+  }
+
+  .problem-item.done {
+    opacity: 0.6;
+  }
+
+  .problem-item.done .problem-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .problem-diff {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    min-width: 48px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .diff-E { background: rgba(16,185,129,0.2); color: #34d399; }
+  .diff-M { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .diff-H { background: rgba(244,63,94,0.2); color: #fb7185; }
+
+  .problem-name {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+    transition: all 0.2s;
+  }
+
+  .problem-pattern {
+    font-size: 10px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .problem-check {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    transition: all 0.2s;
+  }
+
+  .problem-item.done .problem-check {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: white;
+  }
+
+  /* ═══════════════ STATS ROW ═══════════════ */
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .stat-pill strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+
+  /* ═══════════════ ALERT / MILESTONE BLOCK ═══════════════ */
+  .milestone-block {
+    background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #c4b5fd;
+    line-height: 1.5;
+  }
+
+  .milestone-block strong {
+    color: #a5b4fc;
+    font-weight: 600;
+  }
+
+  .warning-block {
+    background: rgba(244,63,94,0.08);
+    border: 1px solid rgba(244,63,94,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #fca5a5;
+    line-height: 1.5;
+  }
+
+  .tip-block {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #6ee7b7;
+    line-height: 1.5;
+  }
+
+  /* ═══════════════ COMPLEXITY TABLE ═══════════════ */
+  .complexity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .complexity-table th {
+    background: var(--bg);
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 10px;
+  }
+
+  .complexity-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  .complexity-table tr:last-child td { border-bottom: none; }
+
+  /* ═══════════════ QUOTE BANNER ═══════════════ */
+  .quote-banner {
+    text-align: center;
+    padding: 32px 24px;
+    margin: 40px 0 20px;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.5;
+  }
+
+  .quote-author {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ═══════════════ SCROLLBAR ═══════════════ */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ═══════════════ INTERVIEW RATING ═══════════════ */
+  .interview-stars {
+    display: flex;
+    gap: 3px;
+  }
+
+  .star { color: var(--gold); font-size: 14px; }
+  .star.empty { color: var(--border); }
+
+  /* ═══════════════ FLOAT ANIMATIONS ═══════════════ */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .phase-card {
+    animation: fadeInUp 0.4s ease both;
+  }
+
+  /* stagger */
+  .phase-card:nth-child(1) { animation-delay: 0.05s; }
+  .phase-card:nth-child(2) { animation-delay: 0.1s; }
+  .phase-card:nth-child(3) { animation-delay: 0.15s; }
+  .phase-card:nth-child(4) { animation-delay: 0.2s; }
+  .phase-card:nth-child(5) { animation-delay: 0.25s; }
+
+  /* ═══════════════ FLOATING CODE ═══════════════ */
+  .floating-code {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(99,102,241,0.2);
+    pointer-events: none;
+    animation: floatCode 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes floatCode {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-600px) rotate(5deg); opacity: 0; }
+  }
+
+  /* ═══════════════ ROAD MAP CONNECTORS ═══════════════ */
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    margin-bottom: 4px;
+  }
+
+  .connector::before {
+    content: '';
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(180deg, var(--border), transparent);
+    border-radius: 1px;
+  }
+
+  /* ═══════════════ CELEBRATION ═══════════════ */
+  .confetti-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* ═══════════════ JAVA CODE BLOCK ═══════════════ */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #79c0ff;
+    overflow-x: auto;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+
+  .code-block .kw { color: #ff7b72; }
+  .code-block .cl { color: #ffa657; }
+  .code-block .cm { color: #6e7681; font-style: italic; }
+  .code-block .st { color: #a5d6ff; }
+
+  /* ═══════════════ FOOTER ═══════════════ */
+  .footer {
+    text-align: center;
+    padding: 60px 24px 40px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .footer .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  /* ═══════════════ FILTER TABS ═══════════════ */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filter-tab {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .filter-tab:hover, .filter-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* reset button */
+  .reset-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(244,63,94,0.3);
+    background: rgba(244,63,94,0.1);
+    color: #fb7185;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-left: auto;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover {
+    background: rgba(244,63,94,0.2);
+  }
+
+  /* Phase label */
+  .phase-label-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ═══════════════ AUTH MODAL ═══════════════ */
+  .auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 15, 26, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .auth-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .auth-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .auth-header p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: var(--surface2);
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .auth-tab.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .form-group input {
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .auth-submit {
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .auth-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.5);
+  }
+
+  .auth-error {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    color: #fb7185;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .auth-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    color: #34d399;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .user-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .user-email {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .logout-btn {
+    padding: 6px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .logout-btn:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- floating code snippets -->
+  <span class="floating-code" style="left:8%;top:80%;animation-delay:0s">while(lo &lt;= hi) mid = lo + (hi-lo)/2;</span>
+  <span class="floating-code" style="left:75%;top:90%;animation-delay:5s">dp[i][j] = dp[i-1][j] + dp[i][j-1];</span>
+  <span class="floating-code" style="left:20%;top:60%;animation-delay:12s">PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;();</span>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    Java · DSA · FAANG Prep · 60 LPA+
+  </div>
+
+  <h1>DSA Mastery<br>Roadmap</h1>
+  <p class="hero-sub">From absolute beginner to elite problem-solver — a structured 21-phase curriculum combining university CS depth, FAANG interview prep, and competitive programming training.</p>
+
+  <div class="stats-row" style="justify-content:center;position:relative">
+    <div class="stat-pill">🎯 <strong>21</strong> Phases</div>
+    <div class="stat-pill">💻 <strong>450+</strong> LeetCode Problems</div>
+    <div class="stat-pill">⚡ <strong>Java</strong> Focused</div>
+    <div class="stat-pill">🏆 <strong>60 LPA+</strong> Target</div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="authModal">
+  <div class="auth-modal">
+    <div class="auth-header">
+      <h2>Welcome to DSA Mastery</h2>
+      <p>Track your progress across devices</p>
+    </div>
+    
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+    </div>
+    
+    <div id="authError" class="auth-error hidden"></div>
+    <div id="authSuccess" class="auth-success hidden"></div>
+    
+    <!-- Login Form -->
+    <form class="auth-form" id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="auth-submit">Login</button>
+    </form>
+    
+    <!-- Register Form -->
+    <form class="auth-form hidden" id="registerForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="registerUsername" required placeholder="johndoe">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="registerEmail" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="registerPassword" required placeholder="••••••••" minlength="6">
+      </div>
+      <button type="submit" class="auth-submit">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- STICKY PROGRESS DASHBOARD -->
+<div class="dashboard">
+  <div class="dashboard-inner">
+    <div class="dash-stat">
+      <div class="dash-label">Topics Done</div>
+      <div class="dash-value"><span id="doneTopics">0</span> / <span id="totalTopics">0</span></div>
+    </div>
+    <div class="dash-stat">
+      <div class="dash-label">Problems Solved</div>
+      <div class="dash-value"><span id="doneProblems">0</span> / <span id="totalProblems">0</span></div>
+    </div>
+    <div class="dash-stat">
+      <div class="dash-label">Phases Complete</div>
+      <div class="dash-value"><span id="donePhases">0</span> / 21</div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-label">
+        <span>Overall Progress</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="mainProgressBar" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="level-badge" id="levelBadge">🌱 Seedling</div>
+    <div class="user-info hidden" id="userInfo">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div class="user-details">
+        <div class="user-name" id="userName">User</div>
+        <div class="user-email" id="userEmail">user@email.com</div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterPhases('all', this)">All Phases</button>
+    <button class="filter-tab" onclick="filterPhases('foundations', this)">Foundations</button>
+    <button class="filter-tab" onclick="filterPhases('core', this)">Core DSA</button>
+    <button class="filter-tab" onclick="filterPhases('advanced', this)">Advanced</button>
+    <button class="filter-tab" onclick="filterPhases('interview', this)">Interview Prep</button>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset All</button>
+  </div>
+
+  <div id="phases-container">
+    <!-- Phases rendered by JS -->
+  </div>
+
+  <div class="quote-banner">
+    <div class="quote-text">"The more I practice, the luckier I get. The more problems I solve, the fewer problems remain mysterious."</div>
+    <div class="quote-author">— Every FAANG Engineer Ever</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="tagline">Every line of code is a step toward mastery.</div>
+  <p>Track your progress. Strike through completions. Rise from seedling to legend.</p>
+  <br>
+  <p style="color:var(--border)">Progress saved in cloud database · Java Edition · 2024–2025</p>
+</div>
+
+<canvas class="confetti-burst" id="confetti" style="display:none"></canvas>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  API & AUTH
+// ═══════════════════════════════════════════════════════
+const API_BASE = 'http://localhost:3000/api';
+let authToken = localStorage.getItem('auth_token');
+let currentUser = JSON.parse(localStorage.getItem('current_user') || 'null');
+
+// Initialize auth state
+function initAuth() {
+  if (authToken && currentUser) {
+    showUserInfo();
+    hideAuthModal();
+    loadProgress();
+  } else {
+    showAuthModal();
+  }
+}
+
+// API Helper
+async function apiCall(endpoint, method = 'GET', body = null) {
+  const headers = {
+    'Content-Type': 'application/json'
+  };
+  
+  if (authToken) {
+    headers['Authorization'] = `Bearer ${authToken}`;
+  }
+  
+  const config = {
+    method,
+    headers
+  };
+  
+  if (body) {
+    config.body = JSON.stringify(body);
+  }
+  
+  try {
+    const response = await fetch(`${API_BASE}${endpoint}`, config);
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.error || 'API request failed');
+    }
+    
+    return data;
+  } catch (error) {
+    console.error('API Error:', error);
+    throw error;
+  }
+}
+
+// Auth Functions
+function switchAuthTab(tab) {
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const tabs = document.querySelectorAll('.auth-tab');
+  
+  tabs.forEach(t => t.classList.remove('active'));
+  
+  if (tab === 'login') {
+    loginForm.classList.remove('hidden');
+    registerForm.classList.add('hidden');
+    tabs[0].classList.add('active');
+  } else {
+    loginForm.classList.add('hidden');
+    registerForm.classList.remove('hidden');
+    tabs[1].classList.add('active');
+  }
+  
+  clearAuthMessages();
+}
+
+function clearAuthMessages() {
+  document.getElementById('authError').classList.add('hidden');
+  document.getElementById('authSuccess').classList.add('hidden');
+}
+
+function showAuthError(message) {
+  const errorEl = document.getElementById('authError');
+  errorEl.textContent = message;
+  errorEl.classList.remove('hidden');
+}
+
+function showAuthSuccess(message) {
+  const successEl = document.getElementById('authSuccess');
+  successEl.textContent = message;
+  successEl.classList.remove('hidden');
+}
+
+async function login(email, password) {
+  try {
+    const data = await apiCall('/auth/login', 'POST', { email, password });
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('auth_token', authToken);
+    localStorage.setItem('current_user', JSON.stringify(currentUser));
+    
+    showUserInfo();
+    hideAuthModal();
+    loadProgress();
+    showAuthSuccess('Login successful!');
+  } catch (error) {
+    showAuthError(error.message);
+  }
+}
+
+async function register(username, email, password) {
+  try {
+    const data = await apiCall('/auth/register', 'POST', { username, email, password });
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('auth_token', authToken);
+    localStorage.setItem('current_user', JSON.stringify(currentUser));
+    
+    showUserInfo();
+    hideAuthModal();
+    loadProgress();
+    showAuthSuccess('Account created successfully!');
+  } catch (error) {
+    showAuthError(error.message);
+  }
+}
+
+function logout() {
+  authToken = null;
+  currentUser = null;
+  localStorage.removeItem('auth_token');
+  localStorage.removeItem('current_user');
+  state = {};
+  
+  hideUserInfo();
+  showAuthModal();
+  renderAll('all');
+}
+
+function showAuthModal() {
+  document.getElementById('authModal').classList.remove('hidden');
+}
+
+function hideAuthModal() {
+  document.getElementById('authModal').classList.add('hidden');
+}
+
+function showUserInfo() {
+  if (currentUser) {
+    document.getElementById('userInfo').classList.remove('hidden');
+    document.getElementById('userAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+    document.getElementById('userName').textContent = currentUser.username;
+    document.getElementById('userEmail').textContent = currentUser.email;
+  }
+}
+
+function hideUserInfo() {
+  document.getElementById('userInfo').classList.add('hidden');
+}
+
+// Form handlers
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  await login(email, password);
+});
+
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const username = document.getElementById('registerUsername').value;
+  const email = document.getElementById('registerEmail').value;
+  const password = document.getElementById('registerPassword').value;
+  await register(username, email, password);
+});
+
+// ═══════════════════════════════════════════════════════
+//  DATA — ALL 21 PHASES
+// ═══════════════════════════════════════════════════════
+
+const phases = [
+{
+  id: 0, filter: 'foundations',
+  title: "Java for DSA",
+  color: "#6366f1",
+  icon: "☕",
+  interviewRating: 5,
+  tag: "Foundation",
+  problems: 20,
+  easy: 12, medium: 8, hard: 0,
+  topics: [
+    "Primitive types: int, long, double, char, boolean",
+    "String vs StringBuilder vs StringBuffer",
+    "Arrays: 1D, 2D, jagged; System.arraycopy",
+    "Methods: overloading, recursion, varargs",
+    "OOP: classes, interfaces, abstract, generics",
+    "Collections: ArrayList, LinkedList, HashMap, HashSet, TreeMap, TreeSet, Stack, ArrayDeque, PriorityQueue",
+    "Comparable vs Comparator — custom sorting",
+    "Java Generics — type parameters, bounded wildcards",
+    "Fast I/O: BufferedReader + StreamTokenizer for competitive",
+    "Math class: Math.max, min, abs, pow, sqrt, log",
+    "Integer/Long: MAX_VALUE, MIN_VALUE, bitwise ops",
+    "Lambda expressions for comparators",
+    "Arrays.sort, Collections.sort with custom comparators",
+    "String methods: split, trim, charAt, substring, toCharArray",
+    "Two's complement, integer overflow traps"
+  ],
+  concepts: [
+    "Memory model: stack vs heap, references",
+    "Pass-by-value (Java passes reference values)",
+    "Autoboxing / unboxing pitfalls",
+    "Iterator pattern",
+    "Enum and switch statements"
+  ],
+  patterns: [
+    "Use int[] over Integer[] wherever possible (cache-friendly)",
+    "Always use long when intermediate values exceed 2^31",
+    "StringBuilder for string concatenation in loops",
+    "Arrays.fill to initialize",
+    "Use ArrayDeque as both Stack and Queue — not Stack class"
+  ],
+  mistakes: [
+    "Stack Overflow Stack class — use ArrayDeque",
+    "Comparing Integer with == instead of .equals()",
+    "Integer overflow: int*int when values are large",
+    "ConcurrentModificationException when removing from list while iterating",
+    "Forgetting Collections are backed by references"
+  ],
+  leetcode: [
+    { name: "Two Sum", diff: "E", pattern: "HashMap" },
+    { name: "Reverse String", diff: "E", pattern: "Two Pointers" },
+    { name: "FizzBuzz", diff: "E", pattern: "Basics" },
+    { name: "Palindrome Number", diff: "E", pattern: "Math" },
+    { name: "Valid Parentheses", diff: "E", pattern: "Stack" },
+    { name: "Roman to Integer", diff: "E", pattern: "HashMap" },
+    { name: "Merge Sorted Array", diff: "E", pattern: "Two Pointers" },
+    { name: "Best Time to Buy Stock", diff: "E", pattern: "Array Scan" },
+    { name: "Maximum Subarray", diff: "M", pattern: "Kadane" },
+    { name: "Climbing Stairs", diff: "E", pattern: "Recursion/DP" },
+    { name: "Single Number", diff: "E", pattern: "Bit XOR" },
+    { name: "Move Zeroes", diff: "E", pattern: "Two Pointers" },
+    { name: "Contains Duplicate", diff: "E", pattern: "HashSet" },
+    { name: "Intersection of Two Arrays", diff: "E", pattern: "HashSet" },
+    { name: "Reverse Linked List", diff: "E", pattern: "Iteration" },
+    { name: "Anagram Check", diff: "E", pattern: "Freq Array" },
+    { name: "Sort Colors", diff: "M", pattern: "Dutch Flag" },
+    { name: "String Compression", diff: "M", pattern: "Two Pointers" },
+    { name: "Group Anagrams", diff: "M", pattern: "HashMap" },
+    { name: "3Sum", diff: "M", pattern: "Sort + Two Ptr" }
+  ],
+  mastery: [
+    "Implement ArrayList from scratch with generics",
+    "Implement HashMap with chaining",
+    "Write a custom Comparator for 3 fields",
+    "Solve 10 Easy problems under 15 min each",
+    "Explain Java memory model accurately"
+  ],
+  milestone: "🎯 Milestone: You can write clean, idiomatic Java and use all standard library structures. You understand the Collections Framework fully.",
+  tip: "💡 Skip: JavaFX, Swing, multithreading (for now), streams API (learn after basics). Focus on collections, arrays, strings."
+},
+
+{
+  id: 1, filter: 'foundations',
+  title: "Problem-Solving Foundation",
+  color: "#8b5cf6",
+  icon: "🧠",
+  interviewRating: 5,
+  tag: "Foundation",
+  problems: 25,
+  easy: 15, medium: 10, hard: 0,
+  topics: [
+    "Computational thinking: decompose → pattern → abstract → algorithm",
+    "Time Complexity: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!)",
+    "Space Complexity: auxiliary space vs total space",
+    "Big-O, Big-Θ, Big-Ω notation — when each matters",
+    "Amortized analysis (ArrayList resize, Union Find)",
+    "Recurrence relations: T(n) = T(n/2) + O(n), Master Theorem",
+    "Brute Force → Optimize → Pattern Recognition workflow",
+    "Dry run technique: trace on small examples by hand",
+    "Edge cases: empty input, single element, all same, negatives, overflow",
+    "Debugging: print-debug, rubber duck, binary search the bug",
+    "Reading problem constraints to guess algorithm complexity",
+    "Recognizing NP-hard problems to avoid wasting time"
+  ],
+  concepts: [
+    "Proof of correctness (invariants)",
+    "Loop invariants for array algorithms",
+    "Why n ≤ 10^4 implies O(n²) is ok; n ≤ 10^6 needs O(n log n)",
+    "In-place algorithms vs out-of-place",
+    "Stable vs unstable sorting"
+  ],
+  patterns: [
+    "Constraint reading: figure out time budget from n",
+    "Always ask: what is the brute force first?",
+    "Count distinct states to guess DP applicability",
+    "Transform problem to a known problem",
+    "Reduce to subproblem (induction thinking)"
+  ],
+  mistakes: [
+    "Jumping to code without dry-running on paper",
+    "Ignoring integer overflow in complexity proofs",
+    "Forgetting that O(n log n) vs O(n²) matters enormously at n=10^5",
+    "Assuming sorted = binary search always works",
+    "Over-complicating — always try simplest approach first"
+  ],
+  leetcode: [
+    { name: "Running Sum of 1d Array", diff: "E", pattern: "Prefix Sum" },
+    { name: "Find Pivot Index", diff: "E", pattern: "Prefix Sum" },
+    { name: "Number of Steps to Zero", diff: "E", pattern: "Bit Ops" },
+    { name: "Richest Customer Wealth", diff: "E", pattern: "2D Array" },
+    { name: "Shuffle the Array", diff: "E", pattern: "Array" },
+    { name: "Kids With the Greatest Candies", diff: "E", pattern: "Array" },
+    { name: "Count Good Triplets", diff: "E", pattern: "Brute Force" },
+    { name: "Number of Rectangles", diff: "E", pattern: "Greedy" },
+    { name: "Design Parking System", diff: "E", pattern: "OOP" },
+    { name: "Defuse the Bomb", diff: "E", pattern: "Prefix Sum" },
+    { name: "Check Array Formation", diff: "E", pattern: "HashMap" },
+    { name: "Count Triplets", diff: "M", pattern: "XOR Math" },
+    { name: "Minimum Operations to Reduce X to Zero", diff: "M", pattern: "Sliding Window" },
+    { name: "Find All Numbers Disappeared", diff: "E", pattern: "Index Marking" },
+    { name: "Majority Element", diff: "E", pattern: "Boyer-Moore" },
+    { name: "Missing Number", diff: "E", pattern: "XOR / Math" },
+    { name: "Pascal's Triangle", diff: "E", pattern: "2D Array" },
+    { name: "Subarray Sum Equals K", diff: "M", pattern: "Prefix + HashMap" },
+    { name: "Product of Array Except Self", diff: "M", pattern: "Prefix/Suffix" },
+    { name: "Jump Game", diff: "M", pattern: "Greedy" },
+    { name: "Container With Most Water", diff: "M", pattern: "Two Pointers" },
+    { name: "Rotate Image", diff: "M", pattern: "Matrix" },
+    { name: "Spiral Matrix", diff: "M", pattern: "Simulation" },
+    { name: "Word Pattern", diff: "E", pattern: "HashMap" },
+    { name: "Isomorphic Strings", diff: "E", pattern: "HashMap" }
+  ],
+  mastery: [
+    "Given any problem, state the brute force in ≤ 2 min",
+    "Accurately predict time complexity before coding",
+    "Identify 3 edge cases for any problem",
+    "Trace recursion trees on paper",
+    "Apply Master Theorem to 5 different recurrences"
+  ],
+  milestone: "🎯 Milestone: You approach problems methodically. You never jump to code without understanding. You can estimate whether a solution will TLE.",
+  tip: "💡 This phase is often skipped — don't skip it. It's the meta-skill that separates good from great problem solvers."
+},
+
+{
+  id: 2, filter: 'core',
+  title: "Arrays & Strings",
+  color: "#06b6d4",
+  icon: "📊",
+  interviewRating: 5,
+  tag: "Core DSA",
+  problems: 45,
+  easy: 15, medium: 22, hard: 8,
+  topics: [
+    "Array traversal patterns: forward, backward, simultaneous",
+    "Prefix Sum — 1D and 2D",
+    "Sliding Window — fixed size and variable size",
+    "Two Pointers — opposite ends, same direction",
+    "Kadane's Algorithm — maximum subarray",
+    "Dutch National Flag — 3-way partition",
+    "Cyclic Sort — index-based sorting",
+    "Frequency Array / Counting Sort",
+    "Boyer-Moore Voting — majority element",
+    "Matrix operations: transpose, rotate, spiral, diagonal",
+    "String hashing (Rabin-Karp concept)",
+    "KMP — pattern matching",
+    "Anagram detection, palindrome check",
+    "Substring problems with HashMap",
+    "Character frequency arrays vs HashMaps"
+  ],
+  patterns: [
+    "Fixed-size window: maintain invariant as you slide",
+    "Variable window: expand right, shrink left when violating",
+    "Two pointers from ends: converge for sorted arrays",
+    "Prefix sum: precompute, then O(1) range queries",
+    "Sort + two-pointer: classic for k-sum problems",
+    "Index as value: cyclic sort for 1..n arrays"
+  ],
+  mistakes: [
+    "Off-by-one in window boundaries",
+    "Not handling window shrinkage properly",
+    "Using O(n²) when prefix sum gives O(n)",
+    "Not considering negative numbers in Kadane's",
+    "Forgetting to handle the empty subarray case"
+  ],
+  leetcode: [
+    { name: "Maximum Subarray", diff: "M", pattern: "Kadane" },
+    { name: "Product of Array Except Self", diff: "M", pattern: "Prefix" },
+    { name: "Maximum Sum Subarray of Size K", diff: "E", pattern: "Fixed Window" },
+    { name: "Longest Substring Without Repeating", diff: "M", pattern: "Sliding Window" },
+    { name: "Minimum Size Subarray Sum", diff: "M", pattern: "Variable Window" },
+    { name: "Longest Subarray of Ones After Deleting One", diff: "M", pattern: "Sliding Window" },
+    { name: "Two Sum", diff: "E", pattern: "HashMap" },
+    { name: "3Sum", diff: "M", pattern: "Sort+Two Ptr" },
+    { name: "4Sum", diff: "M", pattern: "Sort+Two Ptr" },
+    { name: "Container With Most Water", diff: "M", pattern: "Two Pointers" },
+    { name: "Trapping Rain Water", diff: "H", pattern: "Two Pointers" },
+    { name: "Sort Colors", diff: "M", pattern: "Dutch Flag" },
+    { name: "Find the Duplicate Number", diff: "M", pattern: "Cycle / Floyd" },
+    { name: "Majority Element", diff: "E", pattern: "Boyer-Moore" },
+    { name: "Rotate Array", diff: "M", pattern: "Reversal" },
+    { name: "Best Time to Buy Stock I & II", diff: "E", pattern: "Greedy Scan" },
+    { name: "Find All Duplicates in Array", diff: "M", pattern: "Index Marking" },
+    { name: "Missing Number", diff: "E", pattern: "XOR/Math" },
+    { name: "Spiral Matrix", diff: "M", pattern: "Simulation" },
+    { name: "Set Matrix Zeroes", diff: "M", pattern: "In-place Matrix" },
+    { name: "Search a 2D Matrix", diff: "M", pattern: "Binary Search" },
+    { name: "Valid Anagram", diff: "E", pattern: "Freq Array" },
+    { name: "Group Anagrams", diff: "M", pattern: "HashMap" },
+    { name: "Longest Common Prefix", diff: "E", pattern: "String" },
+    { name: "Reverse Words in a String", diff: "M", pattern: "String" },
+    { name: "Minimum Window Substring", diff: "H", pattern: "Sliding Window" },
+    { name: "Permutation in String", diff: "M", pattern: "Sliding Window" },
+    { name: "Find All Anagrams", diff: "M", pattern: "Sliding Window" },
+    { name: "Subarray Sum Equals K", diff: "M", pattern: "Prefix+HashMap" },
+    { name: "Continuous Subarray Sum", diff: "M", pattern: "Prefix+Modulo" },
+    { name: "Count Number of Nice Subarrays", diff: "M", pattern: "Prefix+HashMap" },
+    { name: "Longest Consecutive Sequence", diff: "M", pattern: "HashSet" },
+    { name: "Next Permutation", diff: "M", pattern: "Array" },
+    { name: "Median of Two Sorted Arrays", diff: "H", pattern: "Binary Search" },
+    { name: "Merge Intervals", diff: "M", pattern: "Sort+Sweep" },
+    { name: "Non-overlapping Intervals", diff: "M", pattern: "Greedy" },
+    { name: "Longest Palindromic Substring", diff: "M", pattern: "Expand Around" },
+    { name: "Palindromic Substrings", diff: "M", pattern: "Expand/DP" },
+    { name: "String to Integer (atoi)", diff: "M", pattern: "Parsing" },
+    { name: "Count Good Subarrays", diff: "M", pattern: "Sliding Window" },
+    { name: "Maximum Points from Cards", diff: "M", pattern: "Sliding Window" },
+    { name: "Subarrays with K Different Integers", diff: "H", pattern: "Sliding Window" },
+    { name: "First Missing Positive", diff: "H", pattern: "Cyclic Sort" },
+    { name: "Count of Smaller Numbers After Self", diff: "H", pattern: "Merge Sort" },
+    { name: "Maximum Gap", diff: "H", pattern: "Bucket Sort" }
+  ],
+  mastery: [
+    "Implement Kadane, Sliding Window, Two Pointers from scratch",
+    "Solve any prefix sum problem in O(n)",
+    "Recognize window type (fixed vs variable) instantly",
+    "Implement KMP pattern matching",
+    "Solve Trapping Rain Water in 3 different ways"
+  ],
+  milestone: "🎯 Milestone: Arrays & Strings are your comfort zone. You can solve 80% of array Mediums in under 20 minutes.",
+  warning: "⚠️ Common trap: Sliding window is one of the most frequently misapplied patterns. Deeply understand WHEN to shrink the window."
+},
+
+{
+  id: 3, filter: 'core',
+  title: "Recursion & Backtracking",
+  color: "#10b981",
+  icon: "🌀",
+  interviewRating: 5,
+  tag: "Core DSA",
+  problems: 30,
+  easy: 5, medium: 18, hard: 7,
+  topics: [
+    "Recursion anatomy: base case, recursive case, return value",
+    "Recursive tree visualization — draw always",
+    "Head recursion vs tail recursion",
+    "Call stack depth & stack overflow conditions",
+    "Memoization = recursion + caching",
+    "Backtracking framework: choose → explore → unchoose",
+    "Subsets (power set) — include/exclude pattern",
+    "Permutations — swap-based and path-based",
+    "Combinations — choose k from n",
+    "Constraint satisfaction: N-Queens, Sudoku Solver",
+    "Word search on a grid",
+    "Pruning — cutting branches early to save time",
+    "Backtracking time complexity analysis"
+  ],
+  patterns: [
+    "Subsets: for each element, include or exclude",
+    "Permutations: at each position, try all unused elements",
+    "Combinations: start index prevents duplicates",
+    "Pruning: sort array first, skip duplicates, early termination",
+    "State restoration: undo changes after recursive call"
+  ],
+  mistakes: [
+    "Forgetting to restore state (the 'unchoose' step)",
+    "Not handling duplicates → same subset generated twice",
+    "Drawing wrong recursion tree → wrong base case",
+    "Confusing permutations (order matters) with combinations (order doesn't)",
+    "Exponential without pruning → TLE on hidden test cases"
+  ],
+  leetcode: [
+    { name: "Fibonacci Number", diff: "E", pattern: "Basic Recursion" },
+    { name: "Power of Two", diff: "E", pattern: "Recursion" },
+    { name: "Reverse String (recursive)", diff: "E", pattern: "Recursion" },
+    { name: "Merge Two Sorted Lists", diff: "E", pattern: "Recursion" },
+    { name: "Maximum Depth of Binary Tree", diff: "E", pattern: "DFS" },
+    { name: "Subsets", diff: "M", pattern: "Backtracking" },
+    { name: "Subsets II (duplicates)", diff: "M", pattern: "Backtracking+Sort" },
+    { name: "Permutations", diff: "M", pattern: "Backtracking" },
+    { name: "Permutations II (duplicates)", diff: "M", pattern: "Backtracking" },
+    { name: "Combinations", diff: "M", pattern: "Backtracking" },
+    { name: "Combination Sum I", diff: "M", pattern: "Backtracking" },
+    { name: "Combination Sum II", diff: "M", pattern: "Backtracking+Sort" },
+    { name: "Combination Sum III", diff: "M", pattern: "Backtracking" },
+    { name: "Letter Combinations Phone Number", diff: "M", pattern: "Backtracking" },
+    { name: "Generate Parentheses", diff: "M", pattern: "Backtracking" },
+    { name: "Palindrome Partitioning", diff: "M", pattern: "Backtracking+DP" },
+    { name: "Restore IP Addresses", diff: "M", pattern: "Backtracking" },
+    { name: "Word Search", diff: "M", pattern: "DFS+Backtrack" },
+    { name: "Sudoku Solver", diff: "H", pattern: "Backtracking+CSP" },
+    { name: "N-Queens", diff: "H", pattern: "Backtracking" },
+    { name: "N-Queens II", diff: "H", pattern: "Backtracking+Bitmask" },
+    { name: "Expression Add Operators", diff: "H", pattern: "Backtracking" },
+    { name: "Remove Invalid Parentheses", diff: "H", pattern: "BFS/Backtrack" },
+    { name: "Path Sum II", diff: "M", pattern: "DFS Backtrack" },
+    { name: "Flatten Nested List Iterator", diff: "M", pattern: "Recursion" },
+    { name: "Gray Code", diff: "M", pattern: "Bit Backtracking" },
+    { name: "Beautiful Arrangement", diff: "M", pattern: "Backtracking" },
+    { name: "Target Sum", diff: "M", pattern: "DFS / DP" },
+    { name: "Partition to K Equal Subsets", diff: "M", pattern: "Backtracking" },
+    { name: "Zuma Game", diff: "H", pattern: "Recursion+Memo" }
+  ],
+  mastery: [
+    "Draw the full recursion tree for Subsets(3 elements)",
+    "Implement N-Queens without looking up solution",
+    "Explain the 3-step backtracking template verbally",
+    "Implement memoized Fibonacci with correct complexity",
+    "Solve Sudoku Solver from scratch"
+  ],
+  milestone: "🎯 Milestone: You can write a backtracking solution for any constraint satisfaction problem. You think recursively and can prune effectively.",
+  tip: "💡 Master the template: void bt(args) { if(done) { save; return; } for(choice) { make; bt(next); undo; } }"
+},
+
+{
+  id: 4, filter: 'core',
+  title: "Linked Lists",
+  color: "#f59e0b",
+  icon: "🔗",
+  interviewRating: 4,
+  tag: "Core DSA",
+  problems: 25,
+  easy: 10, medium: 13, hard: 2,
+  topics: [
+    "Singly Linked List — implementation from scratch",
+    "Doubly Linked List — backward traversal",
+    "Fast & Slow Pointer (Floyd's Cycle Detection)",
+    "Cycle Detection & Entry Point",
+    "Reversal — iterative and recursive",
+    "Merge Two Sorted Lists",
+    "Merge K Sorted Lists",
+    "Find Middle of Linked List",
+    "Remove Nth Node From End",
+    "Reorder List",
+    "LRU Cache (DLL + HashMap)",
+    "Skip Lists (conceptual for interviews)",
+    "Sentinel/Dummy nodes — when to use them",
+    "In-place operations without extra space"
+  ],
+  patterns: [
+    "Dummy node eliminates edge cases at head",
+    "Fast/Slow: slow=1x, fast=2x — meet at cycle",
+    "Reverse in groups: k-group reversal",
+    "Two pass: find length, then kth from end",
+    "Connect last to first to form circular then break"
+  ],
+  mistakes: [
+    "Not using dummy node → null pointer at head edge case",
+    "Losing next pointer before updating in reversal",
+    "Off-by-one in k-group reversal",
+    "Not checking for null before .next",
+    "Forgetting to null out old connections (memory leaks in interviews)"
+  ],
+  leetcode: [
+    { name: "Reverse Linked List", diff: "E", pattern: "Iterative/Recursive" },
+    { name: "Middle of Linked List", diff: "E", pattern: "Fast/Slow" },
+    { name: "Merge Two Sorted Lists", diff: "E", pattern: "Merge" },
+    { name: "Linked List Cycle", diff: "E", pattern: "Floyd" },
+    { name: "Linked List Cycle II", diff: "M", pattern: "Floyd+Entry" },
+    { name: "Palindrome Linked List", diff: "E", pattern: "Reverse Half" },
+    { name: "Remove Duplicates from Sorted List", diff: "E", pattern: "Traversal" },
+    { name: "Remove Nth Node From End", diff: "M", pattern: "Two Pass/Two Ptr" },
+    { name: "Reorder List", diff: "M", pattern: "Split+Reverse+Merge" },
+    { name: "Reverse Nodes in k-Group", diff: "H", pattern: "k-Group Reversal" },
+    { name: "Swap Nodes in Pairs", diff: "M", pattern: "Pointer Swap" },
+    { name: "Rotate List", diff: "M", pattern: "Circular + Break" },
+    { name: "Copy List with Random Pointer", diff: "M", pattern: "HashMap" },
+    { name: "Add Two Numbers", diff: "M", pattern: "Carry Simulation" },
+    { name: "Flatten a Multilevel Doubly LL", diff: "M", pattern: "DFS/Stack" },
+    { name: "Sort List", diff: "M", pattern: "Merge Sort on LL" },
+    { name: "Insertion Sort List", diff: "M", pattern: "Insertion Sort" },
+    { name: "Odd Even Linked List", diff: "M", pattern: "Rearrange" },
+    { name: "Remove Linked List Elements", diff: "E", pattern: "Dummy Node" },
+    { name: "Intersection of Two Linked Lists", diff: "E", pattern: "Two Pointer" },
+    { name: "LRU Cache", diff: "M", pattern: "DLL + HashMap" },
+    { name: "Design Linked List", diff: "M", pattern: "Implementation" },
+    { name: "Reverse Linked List II", diff: "M", pattern: "Partial Reverse" },
+    { name: "Merge K Sorted Lists", diff: "H", pattern: "Min Heap" },
+    { name: "Split Linked List in Parts", diff: "M", pattern: "Traversal" }
+  ],
+  mastery: [
+    "Implement full DLL from scratch with all operations",
+    "Implement LRU Cache without looking up solution",
+    "Reverse a linked list iteratively AND recursively",
+    "Solve Floyd's cycle detection and explain the proof",
+    "Implement Merge Sort on Linked List"
+  ],
+  milestone: "🎯 Milestone: Pointer manipulation feels natural. You can handle any linked list problem confidently in interviews.",
+  warning: "⚠️ LRU Cache is asked extremely frequently in interviews. Master it cold — DLL + HashMap, O(1) get and put."
+},
+
+{
+  id: 5, filter: 'core',
+  title: "Stacks & Queues",
+  color: "#f43f5e",
+  icon: "📚",
+  interviewRating: 4,
+  tag: "Core DSA",
+  problems: 25,
+  easy: 8, medium: 14, hard: 3,
+  topics: [
+    "Stack — LIFO: push, pop, peek, isEmpty",
+    "Queue — FIFO: offer, poll, peek",
+    "Deque — double-ended: ArrayDeque in Java",
+    "Monotonic Stack — next greater/smaller element",
+    "Monotonic Queue — sliding window maximum",
+    "Stack using Queues; Queue using Stacks",
+    "Min Stack — tracking minimum in O(1)",
+    "Expression Evaluation: infix to postfix, postfix evaluation",
+    "Parentheses matching — balanced brackets",
+    "Largest Rectangle in Histogram",
+    "Trapping Rain Water (stack approach)",
+    "Daily Temperatures",
+    "Online Stock Span",
+    "Circular Queue implementation"
+  ],
+  patterns: [
+    "Monotonic decreasing stack: NGE (Next Greater Element)",
+    "Monotonic increasing stack: NSE (Next Smaller Element)",
+    "Histogram: for each bar, expand using stack",
+    "Sliding window max: use monotonic deque",
+    "Calculator: two stacks (numbers + operators)"
+  ],
+  mistakes: [
+    "Using Stack class instead of ArrayDeque",
+    "Popping without checking isEmpty",
+    "Wrong monotonic direction (increasing vs decreasing)",
+    "Histogram: not flushing remaining elements after loop",
+    "Sliding window deque: not removing out-of-window indices"
+  ],
+  leetcode: [
+    { name: "Valid Parentheses", diff: "E", pattern: "Stack" },
+    { name: "Min Stack", diff: "M", pattern: "Stack with Min" },
+    { name: "Implement Queue Using Stacks", diff: "E", pattern: "Amortized" },
+    { name: "Implement Stack Using Queues", diff: "E", pattern: "Queue ops" },
+    { name: "Daily Temperatures", diff: "M", pattern: "Monotonic Stack" },
+    { name: "Next Greater Element I", diff: "E", pattern: "Monotonic Stack" },
+    { name: "Next Greater Element II", diff: "M", pattern: "Circular Stack" },
+    { name: "Largest Rectangle in Histogram", diff: "H", pattern: "Monotonic Stack" },
+    { name: "Maximal Rectangle", diff: "H", pattern: "Histogram DP" },
+    { name: "Trapping Rain Water", diff: "H", pattern: "Stack/Two Ptr" },
+    { name: "Sliding Window Maximum", diff: "H", pattern: "Monotonic Deque" },
+    { name: "Online Stock Span", diff: "M", pattern: "Monotonic Stack" },
+    { name: "Remove K Digits", diff: "M", pattern: "Monotonic Stack" },
+    { name: "132 Pattern", diff: "M", pattern: "Monotonic Stack" },
+    { name: "Sum of Subarray Minimums", diff: "M", pattern: "Monotonic Stack" },
+    { name: "Evaluate Reverse Polish Notation", diff: "M", pattern: "Stack" },
+    { name: "Basic Calculator II", diff: "M", pattern: "Stack" },
+    { name: "Basic Calculator III", diff: "H", pattern: "Stack" },
+    { name: "Decode String", diff: "M", pattern: "Stack" },
+    { name: "Asteroid Collision", diff: "M", pattern: "Stack" },
+    { name: "Number of Visible People", diff: "H", pattern: "Monotonic Stack" },
+    { name: "Design Circular Queue", diff: "M", pattern: "Array based" },
+    { name: "Design Browser History", diff: "M", pattern: "Stack" },
+    { name: "Max Frequency Stack", diff: "H", pattern: "HashMap+Stack" },
+    { name: "Buildings With an Ocean View", diff: "M", pattern: "Monotonic Stack" }
+  ],
+  mastery: [
+    "Implement Monotonic Stack for NGE in O(n)",
+    "Solve Largest Rectangle in Histogram without hints",
+    "Implement Basic Calculator (with +, -, *, /, parentheses)",
+    "Implement Sliding Window Maximum with Deque",
+    "Explain why Histogram solution is O(n) not O(n²)"
+  ],
+  milestone: "🎯 Milestone: Monotonic stack is your superpower. You recognize NGE/NSE patterns immediately and apply them without thinking.",
+  tip: "💡 The Monotonic Stack is one of the most underrated patterns. It appears in many disguised Hard problems. Learn it deeply."
+},
+
+{
+  id: 6, filter: 'core',
+  title: "Hashing",
+  color: "#ec4899",
+  icon: "🔑",
+  interviewRating: 5,
+  tag: "Core DSA",
+  problems: 20,
+  easy: 8, medium: 11, hard: 1,
+  topics: [
+    "Hash functions: modular, polynomial rolling hash",
+    "Collision resolution: chaining vs open addressing",
+    "Load factor and rehashing",
+    "HashMap: get/put/remove in O(1) amortized",
+    "HashSet: contains/add/remove in O(1)",
+    "LinkedHashMap: insertion-order iteration",
+    "TreeMap/TreeSet: sorted O(log n) operations",
+    "Counting frequency: array vs HashMap",
+    "Two Sum and variants with HashMap",
+    "Rabin-Karp rolling hash for substring search",
+    "Custom hashCode and equals in Java",
+    "Anagram / isomorphic / word pattern problems"
+  ],
+  patterns: [
+    "Store value→index: Two Sum",
+    "Store value→frequency: anagram, majority element",
+    "Complement lookup: target - current",
+    "Group by hash: group anagrams by sorted key",
+    "Sliding window + frequency map"
+  ],
+  mistakes: [
+    "Using HashMap with mutable keys",
+    "Not handling hash collisions conceptually",
+    "Using containsKey then get separately (use getOrDefault)",
+    "Forgetting Integer caching: -128 to 127 uses ==, above doesn't",
+    "TreeMap when O(n log n) would TLE"
+  ],
+  leetcode: [
+    { name: "Two Sum", diff: "E", pattern: "HashMap complement" },
+    { name: "Contains Duplicate II", diff: "E", pattern: "HashMap window" },
+    { name: "Happy Number", diff: "E", pattern: "HashSet cycle" },
+    { name: "Valid Anagram", diff: "E", pattern: "Frequency" },
+    { name: "Group Anagrams", diff: "M", pattern: "HashMap grouping" },
+    { name: "Top K Frequent Elements", diff: "M", pattern: "HashMap+Heap" },
+    { name: "Word Pattern", diff: "E", pattern: "Bijective mapping" },
+    { name: "Isomorphic Strings", diff: "E", pattern: "Bijective mapping" },
+    { name: "Ransom Note", diff: "E", pattern: "Freq array" },
+    { name: "Longest Consecutive Sequence", diff: "M", pattern: "HashSet" },
+    { name: "4Sum II", diff: "M", pattern: "HashMap halves" },
+    { name: "Subarray Sum Equals K", diff: "M", pattern: "Prefix+HashMap" },
+    { name: "Continuous Subarray Sum", diff: "M", pattern: "Prefix%k HashMap" },
+    { name: "Max Points on a Line", diff: "H", pattern: "Slope HashMap" },
+    { name: "Minimum Window Substring", diff: "H", pattern: "Sliding+FreqMap" },
+    { name: "Longest Substring Without Repeating", diff: "M", pattern: "Sliding+HashMap" },
+    { name: "Find All Anagrams", diff: "M", pattern: "Sliding+FreqMap" },
+    { name: "First Unique Character", diff: "E", pattern: "Freq array" },
+    { name: "Brick Wall", diff: "M", pattern: "Gap HashMap" },
+    { name: "LFU Cache", diff: "H", pattern: "HashMap+DLL" }
+  ],
+  mastery: [
+    "Implement HashMap from scratch (chaining, load factor, resize)",
+    "Explain why amortized O(1) for HashMap operations",
+    "Implement LFU Cache without hints",
+    "Solve any 2-sum variant instantly",
+    "Implement Rabin-Karp substring search"
+  ],
+  milestone: "🎯 Milestone: You reach for HashMap as naturally as breathing. O(n) solutions using hashing feel obvious to you.",
+  warning: "⚠️ HashMap is used in almost every interview. Perfect your instinct for when hashing helps vs when it doesn't."
+},
+
+{
+  id: 7, filter: 'core',
+  title: "Binary Search",
+  color: "#3b82f6",
+  icon: "🔍",
+  interviewRating: 5,
+  tag: "Core DSA",
+  problems: 25,
+  easy: 5, medium: 15, hard: 5,
+  topics: [
+    "Classical Binary Search — sorted array, exact match",
+    "Lower Bound / Upper Bound — leftmost / rightmost",
+    "Binary Search on Answer — minimize the maximum, feasibility functions",
+    "Rotated Sorted Array patterns",
+    "Search in 2D Matrix",
+    "Finding Peak Element",
+    "Kth Smallest/Largest in sorted matrix",
+    "Capacity/shipping/allocation problems",
+    "Square root using binary search",
+    "Fractional binary search (real numbers)",
+    "Ternary search for unimodal functions",
+    "Binary search on floating point answers"
+  ],
+  patterns: [
+    "Template 1: while(lo<=hi) for exact match",
+    "Template 2: while(lo<hi) + converge for bounds",
+    "Feasibility function: can(x)? → minimize x",
+    "Rotated: find pivot first OR check which half is sorted",
+    "'Answer is in a range': define search space, check feasibility"
+  ],
+  mistakes: [
+    "Integer overflow: mid = lo + (hi-lo)/2, not (lo+hi)/2",
+    "Infinite loop with wrong boundary update",
+    "Wrong Template 1 vs 2 choice → misses bounds",
+    "Not defining the search space carefully",
+    "Applying binary search to non-monotonic function"
+  ],
+  leetcode: [
+    { name: "Binary Search", diff: "E", pattern: "Classical" },
+    { name: "Search Insert Position", diff: "E", pattern: "Lower Bound" },
+    { name: "First Bad Version", diff: "E", pattern: "Feasibility" },
+    { name: "Sqrt(x)", diff: "E", pattern: "Answer Range" },
+    { name: "Count Negative Numbers in Matrix", diff: "E", pattern: "Row BS" },
+    { name: "Search in Rotated Sorted Array", diff: "M", pattern: "Rotated" },
+    { name: "Search in Rotated Sorted Array II", diff: "M", pattern: "Rotated+Dups" },
+    { name: "Find Minimum in Rotated Array", diff: "M", pattern: "Pivot" },
+    { name: "Find Minimum in Rotated Array II", diff: "H", pattern: "Pivot+Dups" },
+    { name: "Find Peak Element", diff: "M", pattern: "Unsorted BS" },
+    { name: "Search a 2D Matrix", diff: "M", pattern: "Flatten BS" },
+    { name: "Search a 2D Matrix II", diff: "M", pattern: "Staircase" },
+    { name: "Kth Smallest in Sorted Matrix", diff: "M", pattern: "BS on Value" },
+    { name: "Find K Closest Elements", diff: "M", pattern: "Window BS" },
+    { name: "Time Based Key-Value Store", diff: "M", pattern: "BS on Time" },
+    { name: "Capacity to Ship Packages", diff: "M", pattern: "BS on Answer" },
+    { name: "Split Array Largest Sum", diff: "H", pattern: "BS on Answer" },
+    { name: "Koko Eating Bananas", diff: "M", pattern: "BS on Answer" },
+    { name: "Minimum Days to Make Bouquets", diff: "M", pattern: "BS on Answer" },
+    { name: "Allocate Minimum Pages", diff: "M", pattern: "BS on Answer" },
+    { name: "Median of Two Sorted Arrays", diff: "H", pattern: "Partition BS" },
+    { name: "Find in Mountain Array", diff: "H", pattern: "Peak+BS" },
+    { name: "Aggressive Cows", diff: "M", pattern: "BS on Answer" },
+    { name: "Book Allocation", diff: "M", pattern: "BS on Answer" },
+    { name: "Count of Range Sum", diff: "H", pattern: "Merge Sort / BS" }
+  ],
+  mastery: [
+    "Write 3 binary search templates from memory",
+    "Solve any 'minimize the maximum' problem using BS on Answer",
+    "Find lower bound and upper bound without library",
+    "Explain why Median of Two Sorted Arrays is O(log(min(m,n)))",
+    "Implement ternary search"
+  ],
+  milestone: "🎯 Milestone: Binary search is reflexive. When you see a monotonic property in any problem, you instinctively try binary search.",
+  tip: "💡 'Binary Search on Answer' is one of the most powerful and underused patterns. Practice: if you can write a feasibility function and the answer space is monotonic, binary search it."
+},
+
+{
+  id: 8, filter: 'core',
+  title: "Trees",
+  color: "#84cc16",
+  icon: "🌳",
+  interviewRating: 5,
+  tag: "Core DSA",
+  problems: 40,
+  easy: 12, medium: 20, hard: 8,
+  topics: [
+    "Binary Tree — node structure, terminology",
+    "DFS traversals: inorder, preorder, postorder (recursive + iterative)",
+    "BFS / Level-order traversal",
+    "Height, depth, size, diameter",
+    "Balanced tree check (AVL property)",
+    "Symmetric tree, mirror check",
+    "BST: insertion, deletion, search, validation",
+    "BST → sorted array and reverse",
+    "Lowest Common Ancestor (LCA) — binary tree & BST",
+    "Path sum problems — root to leaf, any path",
+    "Serialize / Deserialize binary tree",
+    "Construct tree from inorder+preorder/postorder",
+    "Morris traversal — O(1) space inorder",
+    "Diameter of binary tree",
+    "Binary Tree cameras — advanced",
+    "N-ary Trees",
+    "Complete Binary Tree operations",
+    "Segment Trees (intro, covered deep in Phase 14)"
+  ],
+  patterns: [
+    "Return value from DFS to propagate info upward",
+    "Global variable for cross-subtree answers (diameter, path)",
+    "Level order: BFS with queue, process level by level",
+    "BST: use sorted property to prune left or right",
+    "LCA: if both nodes found → current is LCA"
+  ],
+  mistakes: [
+    "Confusing in/pre/post: in=L Root R, pre=Root L R, post=L R Root",
+    "Returning wrong value from DFS helper",
+    "Not handling null nodes",
+    "BST delete: forget to handle node with two children (inorder successor)",
+    "Morris traversal: modifying tree without restoring"
+  ],
+  leetcode: [
+    { name: "Maximum Depth of Binary Tree", diff: "E", pattern: "DFS/BFS" },
+    { name: "Minimum Depth of Binary Tree", diff: "E", pattern: "DFS/BFS" },
+    { name: "Symmetric Tree", diff: "E", pattern: "Recursive Mirror" },
+    { name: "Invert Binary Tree", diff: "E", pattern: "DFS" },
+    { name: "Same Tree", diff: "E", pattern: "DFS" },
+    { name: "Path Sum", diff: "E", pattern: "DFS" },
+    { name: "Binary Tree Level Order Traversal", diff: "M", pattern: "BFS" },
+    { name: "Binary Tree Zigzag Level Order", diff: "M", pattern: "BFS+Deque" },
+    { name: "Binary Tree Right Side View", diff: "M", pattern: "BFS / DFS" },
+    { name: "Diameter of Binary Tree", diff: "E", pattern: "DFS+Global" },
+    { name: "Balanced Binary Tree", diff: "E", pattern: "DFS+Height" },
+    { name: "Subtree of Another Tree", diff: "E", pattern: "DFS" },
+    { name: "Count Complete Tree Nodes", diff: "M", pattern: "Binary search" },
+    { name: "Path Sum II", diff: "M", pattern: "DFS Backtrack" },
+    { name: "Binary Tree Maximum Path Sum", diff: "H", pattern: "DFS+Global" },
+    { name: "Lowest Common Ancestor (BT)", diff: "M", pattern: "DFS" },
+    { name: "Lowest Common Ancestor (BST)", diff: "M", pattern: "BST property" },
+    { name: "Validate BST", diff: "M", pattern: "Min-Max Range" },
+    { name: "Kth Smallest in BST", diff: "M", pattern: "Inorder" },
+    { name: "BST to Greater Sum Tree", diff: "M", pattern: "Reverse Inorder" },
+    { name: "Delete Node in BST", diff: "M", pattern: "BST delete" },
+    { name: "Insert into BST", diff: "M", pattern: "BST insert" },
+    { name: "Recover BST", diff: "M", pattern: "Inorder+Swap" },
+    { name: "Construct BT from Preorder+Inorder", diff: "M", pattern: "Divide" },
+    { name: "Construct BT from Postorder+Inorder", diff: "M", pattern: "Divide" },
+    { name: "Serialize and Deserialize BT", diff: "H", pattern: "BFS/DFS" },
+    { name: "Flatten BT to Linked List", diff: "M", pattern: "Morris/Stack" },
+    { name: "Populating Next Right Pointers", diff: "M", pattern: "BFS/O(1)" },
+    { name: "Vertical Order Traversal", diff: "H", pattern: "BFS+Map" },
+    { name: "Boundary of Binary Tree", diff: "M", pattern: "DFS" },
+    { name: "All Nodes Distance K", diff: "M", pattern: "BFS+Parent map" },
+    { name: "Burn a Binary Tree", diff: "M", pattern: "BFS+Parent map" },
+    { name: "Sum Root to Leaf Numbers", diff: "M", pattern: "DFS" },
+    { name: "Binary Tree Cameras", diff: "H", pattern: "Greedy DFS" },
+    { name: "House Robber III", diff: "M", pattern: "Tree DP" },
+    { name: "Unique BSTs", diff: "M", pattern: "Catalan Number" },
+    { name: "Unique BSTs II", diff: "M", pattern: "Recursion+DP" },
+    { name: "Find Duplicate Subtrees", diff: "M", pattern: "Serialization" },
+    { name: "Binary Tree Pruning", diff: "M", pattern: "DFS" },
+    { name: "Cousins in Binary Tree", diff: "E", pattern: "BFS/DFS" }
+  ],
+  mastery: [
+    "Implement all 3 traversals iteratively (no recursion)",
+    "Implement BST with insert, delete, search, LCA",
+    "Solve Binary Tree Maximum Path Sum from scratch",
+    "Implement Serialize/Deserialize BT",
+    "Construct BT from preorder+inorder without looking up"
+  ],
+  milestone: "🎯 Milestone: You see every tree problem as a DFS/BFS problem with a specific information-gathering strategy. Trees feel like home.",
+  warning: "⚠️ Binary Tree Maximum Path Sum is the hardest common interview problem. The key: each node reports (its value + max of left or right path) to parent, but considers all-three-paths locally."
+},
+
+{
+  id: 9, filter: 'core',
+  title: "Heaps & Priority Queues",
+  color: "#f97316",
+  icon: "⛰️",
+  interviewRating: 4,
+  tag: "Core DSA",
+  problems: 20,
+  easy: 4, medium: 12, hard: 4,
+  topics: [
+    "Heap property: min-heap vs max-heap",
+    "Heap operations: insert O(log n), extractMin O(log n), peek O(1)",
+    "Heapify: O(n) — better than n inserts O(n log n)",
+    "Java PriorityQueue — min-heap by default",
+    "Custom comparator for max-heap",
+    "Top K elements pattern",
+    "K-way merge pattern",
+    "Sliding window median (two heaps)",
+    "Find Median from Data Stream",
+    "Kth Largest in Stream",
+    "Task Scheduler — frequency heap",
+    "Dijkstra uses min-heap (covered in Graphs)"
+  ],
+  patterns: [
+    "Top K smallest → max-heap of size K (evict max)",
+    "Top K largest → min-heap of size K (evict min)",
+    "K-way merge → min-heap with (val, listIdx, nodeIdx)",
+    "Two heaps for median: max-heap(lower half) + min-heap(upper half)",
+    "Frequency-based processing: heap of (freq, element)"
+  ],
+  mistakes: [
+    "Java PriorityQueue is min-heap; to get max-heap: (a,b) -> b-a",
+    "PriorityQueue doesn't support O(log n) arbitrary removal (use TreeMap instead)",
+    "Heap of size K for top-K: wrong heap choice = wrong answer",
+    "Not re-heapifying after manual update",
+    "Confusing heap sort with using heap for partial sort"
+  ],
+  leetcode: [
+    { name: "Kth Largest Element in Array", diff: "M", pattern: "Min-Heap size K" },
+    { name: "Kth Largest in Stream", diff: "E", pattern: "Min-Heap" },
+    { name: "Top K Frequent Elements", diff: "M", pattern: "MaxHeap/Bucket" },
+    { name: "Top K Frequent Words", diff: "M", pattern: "MaxHeap+LexSort" },
+    { name: "K Closest Points to Origin", diff: "M", pattern: "MaxHeap size K" },
+    { name: "Merge K Sorted Lists", diff: "H", pattern: "MinHeap k-way" },
+    { name: "Find Median from Data Stream", diff: "H", pattern: "Two Heaps" },
+    { name: "Sliding Window Median", diff: "H", pattern: "Two Heaps" },
+    { name: "Task Scheduler", diff: "M", pattern: "MaxHeap+Cooldown" },
+    { name: "Reorganize String", diff: "M", pattern: "MaxHeap freq" },
+    { name: "Furthest Building", diff: "M", pattern: "MinHeap" },
+    { name: "Minimum Cost to Connect Sticks", diff: "M", pattern: "MinHeap" },
+    { name: "IPO (maximize capital)", diff: "H", pattern: "Two Heaps" },
+    { name: "Ugly Number II", diff: "M", pattern: "MinHeap" },
+    { name: "Super Ugly Number", diff: "M", pattern: "MinHeap" },
+    { name: "Seat Reservation Manager", diff: "M", pattern: "MinHeap" },
+    { name: "Single-Threaded CPU", diff: "M", pattern: "MinHeap + Sort" },
+    { name: "Process Tasks Using Servers", diff: "M", pattern: "Two MinHeaps" },
+    { name: "Kth Smallest in Sorted Matrix", diff: "M", pattern: "MinHeap" },
+    { name: "Trapping Rain Water II", diff: "H", pattern: "MinHeap BFS" }
+  ],
+  mastery: [
+    "Implement binary max-heap from scratch",
+    "Implement heapify O(n) (not n insertions)",
+    "Solve Find Median from Data Stream without hints",
+    "Explain why min-heap of size K gives top-K",
+    "Implement Dijkstra with a PriorityQueue"
+  ],
+  milestone: "🎯 Milestone: You automatically reach for heaps when you need ordered access with dynamic updates.",
+  tip: "💡 Two-Heap Median trick: maintain balance invariant — size(maxHeap) == size(minHeap) or size(maxHeap) == size(minHeap)+1. Median is always maxHeap.peek()."
+},
+
+{
+  id: 10, filter: 'core',
+  title: "Greedy Algorithms",
+  color: "#14b8a6",
+  icon: "💰",
+  interviewRating: 4,
+  tag: "Core DSA",
+  problems: 20,
+  easy: 5, medium: 12, hard: 3,
+  topics: [
+    "Greedy Choice Property — local optimal = global optimal",
+    "Exchange Argument — proof technique for greedy",
+    "Activity Selection / Interval Scheduling",
+    "Interval partitioning — minimum rooms",
+    "Job Scheduling with deadlines",
+    "Huffman Encoding (greedy tree)",
+    "Fractional Knapsack",
+    "Coin Change (greedy only for canonical systems)",
+    "Jump Game I & II",
+    "Gas Station circular tour",
+    "Candy distribution",
+    "Meeting Rooms problems",
+    "Minimum platforms",
+    "Partition Labels"
+  ],
+  patterns: [
+    "Sort by end time → interval scheduling maximization",
+    "Sort by start time → interval merging",
+    "Two-pointer sweep for meeting rooms (min platforms)",
+    "Always take local best: fractional knapsack, Huffman",
+    "Greedy scan: keep track of max reachable index"
+  ],
+  mistakes: [
+    "Applying greedy to 0/1 Knapsack (needs DP)",
+    "Not proving correctness with exchange argument",
+    "Greedy coin change only works for certain denominations",
+    "Forgetting to sort before applying greedy",
+    "Confusing greedy with DP: DP = overlapping subproblems"
+  ],
+  leetcode: [
+    { name: "Jump Game", diff: "M", pattern: "Greedy scan" },
+    { name: "Jump Game II", diff: "M", pattern: "BFS-like greedy" },
+    { name: "Gas Station", diff: "M", pattern: "Circular greedy" },
+    { name: "Candy", diff: "H", pattern: "Two-pass greedy" },
+    { name: "Non-overlapping Intervals", diff: "M", pattern: "Sort+greedy" },
+    { name: "Meeting Rooms II", diff: "M", pattern: "Sort+heap" },
+    { name: "Minimum Platforms", diff: "M", pattern: "Sort+sweep" },
+    { name: "Partition Labels", diff: "M", pattern: "Last occurrence" },
+    { name: "Assign Cookies", diff: "E", pattern: "Sort+two ptr" },
+    { name: "Lemonade Change", diff: "E", pattern: "Greedy" },
+    { name: "Task Scheduler", diff: "M", pattern: "Freq greedy" },
+    { name: "Best Time to Buy Stock II", diff: "M", pattern: "Greedy" },
+    { name: "Minimum Number of Arrows", diff: "M", pattern: "Interval greedy" },
+    { name: "Remove Covered Intervals", diff: "M", pattern: "Sort+greedy" },
+    { name: "Reorganize String", diff: "M", pattern: "Freq+greedy" },
+    { name: "Wiggle Subsequence", diff: "M", pattern: "Greedy scan" },
+    { name: "Queue Reconstruction by Height", diff: "M", pattern: "Sort+insert" },
+    { name: "Minimum Cost to Cut Stick", diff: "H", pattern: "Interval DP" },
+    { name: "Bag of Tokens", diff: "M", pattern: "Sort+two ptr" },
+    { name: "Two City Scheduling", diff: "M", pattern: "Sort by diff" }
+  ],
+  mastery: [
+    "Prove Jump Game II greedy with exchange argument",
+    "Solve Candy in two passes from scratch",
+    "Identify when greedy fails for a problem",
+    "Distinguish greedy vs DP problems",
+    "Implement Huffman coding"
+  ],
+  milestone: "🎯 Milestone: You can identify greedy-applicable problems and prove their correctness. You never apply greedy blindly.",
+  warning: "⚠️ Greedy is deceptively tricky. The hardest part isn't the code — it's knowing WHEN greedy works. Always ask: can a local choice ever hurt the global solution?"
+},
+
+{
+  id: 11, filter: 'core',
+  title: "Tries (Prefix Trees)",
+  color: "#a855f7",
+  icon: "🌲",
+  interviewRating: 3,
+  tag: "Core DSA",
+  problems: 10,
+  easy: 2, medium: 6, hard: 2,
+  topics: [
+    "Trie node structure — children array vs HashMap",
+    "Insert O(L), Search O(L), StartsWith O(L)",
+    "End-of-word marker",
+    "Longest common prefix using trie",
+    "Autocomplete / search suggestion",
+    "Word Search II — Trie + DFS",
+    "Replace Words with dictionary",
+    "Maximum XOR using Trie (binary trie)",
+    "Count words with prefix",
+    "Delete from Trie"
+  ],
+  patterns: [
+    "26-array children for lowercase; HashMap for general",
+    "Walk trie for search; create nodes for insert",
+    "DFS + Trie for word search on grid",
+    "Binary trie for XOR problems (bit by bit)"
+  ],
+  mistakes: [
+    "Using HashMap children without considering memory",
+    "Forgetting isEnd marker → 'app' matches 'apple' prefix",
+    "Not deallocating on delete (memory leak)",
+    "Word Search II: not removing matched words → TLE"
+  ],
+  leetcode: [
+    { name: "Implement Trie", diff: "M", pattern: "Core Implementation" },
+    { name: "Design Add and Search Words", diff: "M", pattern: "Trie+DFS" },
+    { name: "Word Search II", diff: "H", pattern: "Trie+DFS+Prune" },
+    { name: "Replace Words", diff: "M", pattern: "Trie prefix" },
+    { name: "Map Sum Pairs", diff: "M", pattern: "Trie+DFS sum" },
+    { name: "Longest Word in Dictionary", diff: "M", pattern: "Trie BFS" },
+    { name: "Implement Magic Dictionary", diff: "M", pattern: "Trie+Wildcard" },
+    { name: "Search Suggestions System", diff: "M", pattern: "Trie+Autocomplete" },
+    { name: "Maximum XOR of Two Numbers", diff: "M", pattern: "Binary Trie" },
+    { name: "Maximum XOR with Array", diff: "H", pattern: "Binary Trie" }
+  ],
+  mastery: [
+    "Implement full Trie from scratch (insert, search, startsWith, delete)",
+    "Solve Word Search II from scratch",
+    "Explain trade-off: array children vs HashMap children",
+    "Implement autocomplete top-3 suggestions",
+    "Build binary Trie for max XOR"
+  ],
+  milestone: "🎯 Milestone: You can build a Trie from scratch and apply it to string search problems and XOR optimization.",
+  tip: "💡 Trie is the go-to data structure for prefix-related problems and autocomplete. In competitive programming, binary tries for XOR are very common."
+},
+
+{
+  id: 12, filter: 'advanced',
+  title: "Graphs",
+  color: "#0ea5e9",
+  icon: "🕸️",
+  interviewRating: 5,
+  tag: "Advanced",
+  problems: 45,
+  easy: 8, medium: 25, hard: 12,
+  topics: [
+    "Graph representations: adjacency list (HashMap), matrix, edge list",
+    "Directed vs undirected, weighted vs unweighted",
+    "BFS — shortest path in unweighted graphs",
+    "DFS — cycle detection, path finding, connected components",
+    "Topological Sort: BFS (Kahn's) and DFS",
+    "Cycle detection: undirected (Union-Find/DFS), directed (coloring)",
+    "Bipartite Check",
+    "Dijkstra's Algorithm — O((V+E) log V) with min-heap",
+    "Bellman-Ford — negative weights, negative cycle detection",
+    "Floyd-Warshall — all pairs shortest paths",
+    "Minimum Spanning Tree: Kruskal (Union-Find) and Prim (min-heap)",
+    "Union-Find / Disjoint Set Union with path compression + union by rank",
+    "Bridges and Articulation Points (Tarjan's)",
+    "Strongly Connected Components: Kosaraju's and Tarjan's SCC",
+    "Euler Circuit / Hamiltonian Path concepts",
+    "Flood Fill / Island problems",
+    "Multi-source BFS",
+    "0-1 BFS (deque for 0 cost and 1 cost edges)",
+    "A* algorithm (intro)",
+    "Graph coloring (basic)",
+    "Network Flow (intro: Ford-Fulkerson concept)"
+  ],
+  patterns: [
+    "Islands: DFS/BFS flood fill with visited array",
+    "BFS for min steps / min cost in unweighted graphs",
+    "Topological sort: detect cycle, processing order",
+    "Union-Find: connectivity queries, Kruskal MST",
+    "Dijkstra: always relax through min-cost node",
+    "Bipartite: 2-color with BFS",
+    "Multi-source BFS: add all sources to queue initially"
+  ],
+  mistakes: [
+    "Forgetting to mark visited → infinite loop",
+    "Using DFS for shortest path in unweighted (use BFS)",
+    "Dijkstra with negative edges → wrong (use Bellman-Ford)",
+    "Topological sort on undirected/cyclic graph",
+    "Union-Find without path compression → O(n) per query"
+  ],
+  leetcode: [
+    { name: "Number of Islands", diff: "M", pattern: "BFS/DFS flood" },
+    { name: "Max Area of Island", diff: "M", pattern: "DFS flood" },
+    { name: "Flood Fill", diff: "E", pattern: "DFS flood" },
+    { name: "Clone Graph", diff: "M", pattern: "BFS+HashMap" },
+    { name: "Course Schedule", diff: "M", pattern: "Topological sort" },
+    { name: "Course Schedule II", diff: "M", pattern: "Topological sort" },
+    { name: "Find Eventual Safe States", diff: "M", pattern: "Topo/Coloring" },
+    { name: "Alien Dictionary", diff: "H", pattern: "Topological sort" },
+    { name: "Sequence Reconstruction", diff: "M", pattern: "Topological sort" },
+    { name: "Number of Connected Components", diff: "M", pattern: "Union-Find" },
+    { name: "Graph Valid Tree", diff: "M", pattern: "Union-Find" },
+    { name: "Is Graph Bipartite?", diff: "M", pattern: "2-coloring BFS" },
+    { name: "Possible Bipartition", diff: "M", pattern: "Bipartite" },
+    { name: "Network Delay Time", diff: "M", pattern: "Dijkstra" },
+    { name: "Path with Minimum Effort", diff: "M", pattern: "Dijkstra" },
+    { name: "Cheapest Flights Within K Stops", diff: "M", pattern: "Bellman-Ford" },
+    { name: "Find the City With Smallest Threshold", diff: "M", pattern: "Floyd-Warshall" },
+    { name: "Redundant Connection", diff: "M", pattern: "Union-Find" },
+    { name: "Accounts Merge", diff: "M", pattern: "Union-Find" },
+    { name: "Minimum Spanning Tree (Kruskal)", diff: "M", pattern: "Kruskal" },
+    { name: "Connecting Cities With Minimum Cost", diff: "M", pattern: "Kruskal" },
+    { name: "Keys and Rooms", diff: "M", pattern: "DFS/BFS" },
+    { name: "Pacific Atlantic Water Flow", diff: "M", pattern: "Multi-src BFS" },
+    { name: "01 Matrix (Distance to Zero)", diff: "M", pattern: "Multi-src BFS" },
+    { name: "Walls and Gates", diff: "M", pattern: "Multi-src BFS" },
+    { name: "Rotten Oranges", diff: "M", pattern: "Multi-src BFS" },
+    { name: "Word Ladder", diff: "H", pattern: "BFS (shortest)" },
+    { name: "Word Ladder II", diff: "H", pattern: "BFS+Backtrack" },
+    { name: "Open the Lock", diff: "M", pattern: "BFS" },
+    { name: "Minimum Steps to Reach Target", diff: "H", pattern: "BFS" },
+    { name: "Critical Connections (Bridges)", diff: "H", pattern: "Tarjan Bridge" },
+    { name: "Number of Provinces", diff: "M", pattern: "Union-Find" },
+    { name: "Satisfiability of Equations", diff: "M", pattern: "Union-Find" },
+    { name: "Minimum Cost to Connect All Points", diff: "M", pattern: "Prim/Kruskal" },
+    { name: "Swim in Rising Water", diff: "H", pattern: "Dijkstra/UF+BS" },
+    { name: "Making a Large Island", diff: "H", pattern: "Union-Find" },
+    { name: "Bus Routes", diff: "H", pattern: "Multi-src BFS" },
+    { name: "Minimum Jumps to Reach Home", diff: "M", pattern: "BFS" },
+    { name: "Reconstruct Itinerary", diff: "H", pattern: "Euler Path DFS" },
+    { name: "Shortest Path to Get Food", diff: "M", pattern: "BFS" },
+    { name: "K Highest Ranked Items", diff: "M", pattern: "BFS+Sort" },
+    { name: "Evaluate Division", diff: "M", pattern: "Graph BFS" },
+    { name: "Find All Groups of Farmland", diff: "M", pattern: "DFS flood" },
+    { name: "Count Sub Islands", diff: "M", pattern: "DFS" },
+    { name: "Shortest Bridge", diff: "M", pattern: "DFS+BFS" }
+  ],
+  mastery: [
+    "Implement Dijkstra, Bellman-Ford, Floyd-Warshall from scratch",
+    "Implement Kruskal and Prim from scratch",
+    "Implement Union-Find with both optimizations",
+    "Implement Tarjan's bridge finding",
+    "Implement Topological Sort with both DFS and BFS methods"
+  ],
+  milestone: "🎯 Milestone: Graphs are your strongest area. You can model any problem as a graph and choose the right algorithm. Graph problems become pattern recognition exercises.",
+  warning: "⚠️ Graphs are the single most important topic for FAANG. Dijkstra, Topological Sort, Union-Find, and BFS/DFS appear in virtually every interview loop."
+},
+
+{
+  id: 13, filter: 'advanced',
+  title: "Dynamic Programming",
+  color: "#ef4444",
+  icon: "🧩",
+  interviewRating: 5,
+  tag: "Advanced",
+  problems: 50,
+  easy: 8, medium: 28, hard: 14,
+  topics: [
+    "Optimal Substructure + Overlapping Subproblems = DP",
+    "Top-down: Memoization (recursion + cache)",
+    "Bottom-up: Tabulation (iterative, no call stack)",
+    "State Design: what uniquely identifies a subproblem?",
+    "State Transition: how do states relate?",
+    "Space optimization: rolling array, 1D from 2D",
+    "1D DP: Fibonacci, Climbing Stairs, House Robber",
+    "Grid DP: Unique Paths, Minimum Path Sum",
+    "0/1 Knapsack pattern",
+    "Unbounded Knapsack (Coin Change)",
+    "LIS — Longest Increasing Subsequence O(n log n)",
+    "LCS — Longest Common Subsequence",
+    "Edit Distance (Levenshtein)",
+    "Matrix Chain Multiplication",
+    "Partition DP",
+    "Palindrome DP",
+    "String DP",
+    "DP on Trees",
+    "DP on Graphs (DAG shortest/longest path)",
+    "Bitmask DP (TSP, assignment problems)",
+    "Interval DP",
+    "Digit DP (competitive programming)"
+  ],
+  patterns: [
+    "Knapsack: dp[i][w] = max(skip, take)",
+    "LCS: dp[i][j] = match ? dp[i-1][j-1]+1 : max(dp[i-1][j], dp[i][j-1])",
+    "LIS: patience sorting or O(n²) DP",
+    "Interval DP: dp[i][j] = best split k in [i,j]",
+    "Bitmask: dp[mask][i] = min cost visiting mask with last node i"
+  ],
+  mistakes: [
+    "Wrong state definition → subproblems don't cover all cases",
+    "Not identifying the correct base cases",
+    "Using 2D when 1D suffices (space optimization)",
+    "Greedy when DP is needed (coin change with arbitrary denominations)",
+    "Forgetting to initialize DP array with correct sentinel values"
+  ],
+  leetcode: [
+    { name: "Climbing Stairs", diff: "E", pattern: "1D DP" },
+    { name: "House Robber", diff: "M", pattern: "1D DP" },
+    { name: "House Robber II", diff: "M", pattern: "1D DP circular" },
+    { name: "Min Cost Climbing Stairs", diff: "E", pattern: "1D DP" },
+    { name: "Unique Paths", diff: "M", pattern: "Grid DP" },
+    { name: "Unique Paths II", diff: "M", pattern: "Grid DP obstacles" },
+    { name: "Minimum Path Sum", diff: "M", pattern: "Grid DP" },
+    { name: "Triangle", diff: "M", pattern: "Grid DP" },
+    { name: "Coin Change", diff: "M", pattern: "Unbounded Knapsack" },
+    { name: "Coin Change II", diff: "M", pattern: "Unbounded Knapsack" },
+    { name: "0/1 Knapsack", diff: "M", pattern: "0/1 Knapsack" },
+    { name: "Partition Equal Subset Sum", diff: "M", pattern: "0/1 Knapsack" },
+    { name: "Last Stone Weight II", diff: "M", pattern: "0/1 Knapsack" },
+    { name: "Target Sum", diff: "M", pattern: "0/1 Knapsack" },
+    { name: "Ones and Zeroes", diff: "M", pattern: "2D Knapsack" },
+    { name: "Longest Common Subsequence", diff: "M", pattern: "LCS" },
+    { name: "Edit Distance", diff: "H", pattern: "LCS variant" },
+    { name: "Delete Operation for Two Strings", diff: "M", pattern: "LCS" },
+    { name: "Shortest Common Supersequence", diff: "H", pattern: "LCS" },
+    { name: "Longest Increasing Subsequence", diff: "M", pattern: "LIS" },
+    { name: "Number of LIS", diff: "H", pattern: "LIS+Count" },
+    { name: "Russian Doll Envelopes", diff: "H", pattern: "LIS 2D" },
+    { name: "Palindromic Substrings", diff: "M", pattern: "Palindrome DP" },
+    { name: "Longest Palindromic Substring", diff: "M", pattern: "Palindrome DP" },
+    { name: "Longest Palindromic Subsequence", diff: "M", pattern: "LCS variant" },
+    { name: "Minimum Insertions for Palindrome", diff: "H", pattern: "Palindrome DP" },
+    { name: "Word Break", diff: "M", pattern: "String DP" },
+    { name: "Word Break II", diff: "H", pattern: "String DP+BT" },
+    { name: "Wildcard Matching", diff: "H", pattern: "String DP" },
+    { name: "Regular Expression Matching", diff: "H", pattern: "String DP" },
+    { name: "Decode Ways", diff: "M", pattern: "String DP" },
+    { name: "Decode Ways II", diff: "H", pattern: "String DP" },
+    { name: "Burst Balloons", diff: "H", pattern: "Interval DP" },
+    { name: "Minimum Cost to Cut a Stick", diff: "H", pattern: "Interval DP" },
+    { name: "Matrix Chain Multiplication", diff: "H", pattern: "Interval DP" },
+    { name: "Strange Printer", diff: "H", pattern: "Interval DP" },
+    { name: "Maximal Square", diff: "M", pattern: "2D DP" },
+    { name: "Dungeon Game", diff: "H", pattern: "2D DP reverse" },
+    { name: "Cherry Pickup", diff: "H", pattern: "3D DP" },
+    { name: "Stock Buy/Sell with Cooldown", diff: "M", pattern: "State machine DP" },
+    { name: "Stock with Transaction Fee", diff: "M", pattern: "State machine DP" },
+    { name: "Best Time to Buy Stock III", diff: "H", pattern: "State machine DP" },
+    { name: "Best Time to Buy Stock IV", diff: "H", pattern: "State machine DP" },
+    { name: "House Robber III", diff: "M", pattern: "Tree DP" },
+    { name: "Diameter of N-ary Tree", diff: "M", pattern: "Tree DP" },
+    { name: "Painting Houses", diff: "M", pattern: "State DP" },
+    { name: "Counting Bits", diff: "E", pattern: "Bit DP" },
+    { name: "Number of Ways to Stay in Same Place", diff: "H", pattern: "Grid DP" },
+    { name: "Jump Game VI", diff: "M", pattern: "DP+Deque" },
+    { name: "Minimum Falling Path Sum", diff: "M", pattern: "Grid DP" }
+  ],
+  mastery: [
+    "Solve any knapsack variant by identifying state and transition",
+    "Implement LIS in O(n log n) using patience sorting",
+    "Solve Burst Balloons from scratch",
+    "Solve Stock State Machine DP for all 4 variants",
+    "Implement Bitmask DP for TSP on n=15"
+  ],
+  milestone: "🎯 Milestone: DP is your superpower. You design states systematically, not by intuition. You can optimize space automatically.",
+  warning: "⚠️ DP is the #1 differentiator in FAANG interviews. The key skill: defining the state correctly. Spend as much time on this as any other phase."
+},
+
+{
+  id: 14, filter: 'advanced',
+  title: "Advanced Data Structures",
+  color: "#d97706",
+  icon: "⚙️",
+  interviewRating: 3,
+  tag: "Advanced",
+  problems: 15,
+  easy: 0, medium: 8, hard: 7,
+  topics: [
+    "Segment Trees — range queries and point updates O(log n) [INTERVIEW]",
+    "Lazy Propagation — range updates O(log n) [COMPETITIVE]",
+    "Fenwick Trees (BIT) — prefix sum updates O(log n) [INTERVIEW]",
+    "Sparse Tables — range minimum query O(1) [COMPETITIVE]",
+    "Union-Find advanced: persistent, offline queries [COMPETITIVE]",
+    "AVL Trees — rotation-based balancing [INTERVIEW CONCEPT]",
+    "Red-Black Trees — Java TreeMap internals [INTERVIEW CONCEPT]",
+    "B-Trees — database index structures [SYSTEM DESIGN]",
+    "Suffix Arrays — O(n log n) construction [COMPETITIVE]",
+    "Suffix Trees — pattern matching [COMPETITIVE]",
+    "Bloom Filters — probabilistic membership [SYSTEM DESIGN]",
+    "Skip Lists — probabilistic sorted structure [SYSTEM DESIGN]"
+  ],
+  patterns: [
+    "BIT: point update O(log n), prefix sum O(log n)",
+    "Segment Tree: build O(n), update O(log n), query O(log n)",
+    "Offline LCA using Euler tour + sparse table",
+    "Order statistics with Segment Tree / BIT on values"
+  ],
+  mistakes: [
+    "Implementing Segment Tree with 4*N array (safer) vs 2*N",
+    "BIT indices are 1-based — off-by-one errors common",
+    "Using Segment Tree when BIT suffices (simpler is better)",
+    "AVL rotations: wrong case identification",
+    "Suffix array: forgetting to handle ties in radix sort"
+  ],
+  leetcode: [
+    { name: "Range Sum Query Mutable", diff: "M", pattern: "Segment Tree / BIT" },
+    { name: "Count of Smaller Numbers After Self", diff: "H", pattern: "BIT" },
+    { name: "Count of Range Sum", diff: "H", pattern: "Merge Sort / BIT" },
+    { name: "Falling Squares", diff: "H", pattern: "Segment Tree" },
+    { name: "My Calendar I, II, III", diff: "M", pattern: "Segment Tree" },
+    { name: "The Skyline Problem", diff: "H", pattern: "Segment Tree/BIT" },
+    { name: "Number of Longest Increasing Subsequence", diff: "H", pattern: "BIT" },
+    { name: "Rectangle Area II", diff: "H", pattern: "Coordinate Compress + Seg" },
+    { name: "Range Module", diff: "H", pattern: "Segment Tree lazy" },
+    { name: "Smallest Range Covering K Lists", diff: "H", pattern: "Sliding+Sort" },
+    { name: "Minimum Interval to Include Query", diff: "H", pattern: "Offline+Heap" },
+    { name: "Longest Increasing Subsequence (BIT ver)", diff: "H", pattern: "BIT + coord" },
+    { name: "Count Good Triplets in Array", diff: "H", pattern: "BIT" },
+    { name: "Maximum Sum of Ranges", diff: "H", pattern: "Segment Tree" },
+    { name: "Booking Concert Tickets", diff: "H", pattern: "Segment Tree lazy" }
+  ],
+  mastery: [
+    "Implement Segment Tree with range sum query + point update",
+    "Implement BIT (Fenwick Tree) for prefix sums",
+    "Solve Range Sum Query Mutable with both approaches",
+    "Explain AVL rotation cases (LL, RR, LR, RL)",
+    "Explain when to use Segment Tree vs BIT"
+  ],
+  milestone: "🎯 Milestone: You can implement BIT and Segment Tree during an interview. You understand which advanced structures appear in real systems.",
+  tip: "💡 INTERVIEW: BIT and Segment Trees appear occasionally. AVL/RB Trees are concepts only — understand them, don't implement from scratch in interviews. COMPETITIVE: Suffix arrays, lazy prop, sparse tables are essential."
+},
+
+{
+  id: 15, filter: 'advanced',
+  title: "Advanced Algorithms",
+  color: "#7c3aed",
+  icon: "🔬",
+  interviewRating: 3,
+  tag: "Advanced",
+  problems: 20,
+  easy: 2, medium: 10, hard: 8,
+  topics: [
+    "Bit Manipulation: AND, OR, XOR, NOT, shifts",
+    "Bit tricks: check bit, set bit, clear bit, toggle bit",
+    "Counting set bits: Brian Kernighan, Integer.bitCount",
+    "Power of 2 check: n & (n-1) == 0",
+    "XOR swap, find missing number, single number",
+    "Number Theory: GCD/LCM (Euclidean),  prime checking",
+    "Sieve of Eratosthenes — all primes up to N",
+    "Modular Arithmetic: (a+b) % m, (a*b) % m",
+    "Modular Inverse: Fermat's little theorem",
+    "Fast Exponentiation (Binary Exponentiation) O(log n)",
+    "Matrix Exponentiation for linear recurrences",
+    "Divide and Conquer: merge sort, count inversions",
+    "Meet in the Middle: 40-element subset sum",
+    "Randomized Algorithms: QuickSelect, random pivot sort"
+  ],
+  patterns: [
+    "XOR: a^a=0, a^0=a → find unpaired, missing",
+    "Bit DP: mask represents subset",
+    "Fast power: square the base, halve the exponent",
+    "Meet-in-middle: split in half, enumerate both, hash-join"
+  ],
+  mistakes: [
+    "Integer overflow in modular multiplication: use long",
+    "Bit shift: Java uses arithmetic shift >> and logical shift >>>",
+    "Fast power: base case must handle exp=0",
+    "Not applying modulo at each multiplication step",
+    "Meet-in-middle: forgetting to sort one half before binary searching"
+  ],
+  leetcode: [
+    { name: "Single Number", diff: "E", pattern: "XOR" },
+    { name: "Single Number II", diff: "M", pattern: "Bit counting" },
+    { name: "Single Number III", diff: "M", pattern: "XOR trick" },
+    { name: "Number of 1 Bits", diff: "E", pattern: "Brian Kernighan" },
+    { name: "Counting Bits", diff: "E", pattern: "DP+bits" },
+    { name: "Missing Number", diff: "E", pattern: "XOR / Gauss" },
+    { name: "Reverse Bits", diff: "E", pattern: "Bit ops" },
+    { name: "Power of Two", diff: "E", pattern: "n&(n-1)" },
+    { name: "Bitwise AND of Numbers Range", diff: "M", pattern: "Common prefix" },
+    { name: "Maximum XOR of Two Numbers", diff: "M", pattern: "Bit trie" },
+    { name: "Divide Two Integers", diff: "M", pattern: "Bit shift" },
+    { name: "Subsets via Bitmask", diff: "M", pattern: "Bitmask enum" },
+    { name: "Sum of Two Integers (no +)", diff: "M", pattern: "Full adder" },
+    { name: "Minimum XOR Sum (Assignment)", diff: "H", pattern: "Bitmask DP" },
+    { name: "Shortest Superstring", diff: "H", pattern: "Bitmask DP TSP" },
+    { name: "Count Numbers with Unique Digits", diff: "M", pattern: "Digit DP" },
+    { name: "Non-negative Integers Without Consecutive Ones", diff: "H", pattern: "Digit DP" },
+    { name: "Count Sorted Vowel Strings", diff: "M", pattern: "Combinatorics" },
+    { name: "Count All Possible Routes", diff: "H", pattern: "Memoization" },
+    { name: "Closest Subsequence Sum", diff: "H", pattern: "Meet in Middle" }
+  ],
+  mastery: [
+    "Implement fast exponentiation (binary method)",
+    "Implement Sieve of Eratosthenes",
+    "Implement matrix exponentiation for nth Fibonacci in O(log n)",
+    "Solve any XOR problem using the fundamental properties",
+    "Implement meet-in-the-middle for subset sum"
+  ],
+  milestone: "🎯 Milestone: You have a complete toolkit for math-heavy problems. Bit manipulation feels as natural as array operations.",
+  tip: "💡 Bit manipulation and modular arithmetic appear frequently in competitive programming and occasionally in interviews. Fast exponentiation is a fundamental skill."
+},
+
+{
+  id: 16, filter: 'interview',
+  title: "Interview Sheet Integration",
+  color: "#be185d",
+  icon: "📋",
+  interviewRating: 5,
+  tag: "Interview Prep",
+  problems: 150,
+  easy: 40, medium: 80, hard: 30,
+  topics: [
+    "Blind 75 — the canonical interview preparation list",
+    "NeetCode 150 — expanded Blind 75 with more coverage",
+    "Striver A2Z DSA Sheet — comprehensive Indian tech interview prep",
+    "LeetCode Top Interview 150 — official interview preparation",
+    "Transition strategy: solve in order Arrays → String → DP → Graphs",
+    "Time-boxing: 20 min for Easy, 35 min for Medium, 50 min for Hard",
+    "Solve without hints first; review editorial after 30 min stuck",
+    "Pattern recognition across problems from different sheets",
+    "Space-time trade-off discussions",
+    "Multiple solution approaches for each problem",
+    "Optimal solution explanation for interviewers"
+  ],
+  patterns: [
+    "Blind 75 order: Arrays → Binary → Dynamic Programming → Graph → Interval → Linked List → Matrix → String → Tree → Heap",
+    "NeetCode adds: 2-pointer, Stack, Tries, Backtracking, Math",
+    "After Blind 75: identify your weak topics, drill those",
+    "Mock interview: solve on whiteboard, explain out loud"
+  ],
+  mistakes: [
+    "Grinding problems without learning patterns",
+    "Looking at solution too early",
+    "Not revisiting solved problems after 2-3 weeks",
+    "Ignoring time complexity analysis during solutions",
+    "Not practicing verbal explanation alongside coding"
+  ],
+  leetcode: [
+    { name: "Two Sum", diff: "E", pattern: "Blind 75 #1" },
+    { name: "Best Time to Buy/Sell Stock", diff: "E", pattern: "Blind 75" },
+    { name: "Contains Duplicate", diff: "E", pattern: "Blind 75" },
+    { name: "Product of Array Except Self", diff: "M", pattern: "Blind 75" },
+    { name: "Maximum Subarray (Kadane)", diff: "M", pattern: "Blind 75" },
+    { name: "Maximum Product Subarray", diff: "M", pattern: "Blind 75" },
+    { name: "Find Minimum in Rotated Array", diff: "M", pattern: "Blind 75" },
+    { name: "Search in Rotated Array", diff: "M", pattern: "Blind 75" },
+    { name: "3Sum", diff: "M", pattern: "Blind 75" },
+    { name: "Container With Most Water", diff: "M", pattern: "Blind 75" },
+    { name: "Longest Substring Without Repeating", diff: "M", pattern: "Blind 75" },
+    { name: "Longest Repeating Character Replacement", diff: "M", pattern: "Blind 75" },
+    { name: "Minimum Window Substring", diff: "H", pattern: "Blind 75" },
+    { name: "Valid Anagram", diff: "E", pattern: "Blind 75" },
+    { name: "Group Anagrams", diff: "M", pattern: "Blind 75" },
+    { name: "Valid Parentheses", diff: "E", pattern: "Blind 75" },
+    { name: "Valid Palindrome", diff: "E", pattern: "Blind 75" },
+    { name: "Longest Palindromic Substring", diff: "M", pattern: "Blind 75" },
+    { name: "Palindromic Substrings", diff: "M", pattern: "Blind 75" },
+    { name: "Encode/Decode Strings", diff: "M", pattern: "Blind 75" },
+    { name: "Reverse Linked List", diff: "E", pattern: "Blind 75" },
+    { name: "Detect Cycle Linked List", diff: "E", pattern: "Blind 75" },
+    { name: "Merge Two Sorted Lists", diff: "E", pattern: "Blind 75" },
+    { name: "Merge K Sorted Lists", diff: "H", pattern: "Blind 75" },
+    { name: "Remove Nth Node From End", diff: "M", pattern: "Blind 75" },
+    { name: "LRU Cache", diff: "M", pattern: "Blind 75" },
+    { name: "Invert Binary Tree", diff: "E", pattern: "Blind 75" },
+    { name: "Max Depth Binary Tree", diff: "E", pattern: "Blind 75" },
+    { name: "Same Tree", diff: "E", pattern: "Blind 75" },
+    { name: "Subtree of Another Tree", diff: "E", pattern: "Blind 75" },
+    { name: "Lowest Common Ancestor BST", diff: "M", pattern: "Blind 75" },
+    { name: "Binary Tree Level Order", diff: "M", pattern: "Blind 75" },
+    { name: "Validate BST", diff: "M", pattern: "Blind 75" },
+    { name: "Kth Smallest in BST", diff: "M", pattern: "Blind 75" },
+    { name: "Construct BT from Traversals", diff: "M", pattern: "Blind 75" },
+    { name: "Binary Tree Max Path Sum", diff: "H", pattern: "Blind 75" },
+    { name: "Serialize/Deserialize BT", diff: "H", pattern: "Blind 75" },
+    { name: "Implement Trie", diff: "M", pattern: "Blind 75" },
+    { name: "Design Add and Search Words", diff: "M", pattern: "Blind 75" },
+    { name: "Word Search II", diff: "H", pattern: "Blind 75" },
+    { name: "Find Median from Data Stream", diff: "H", pattern: "Blind 75" },
+    { name: "Top K Frequent Elements", diff: "M", pattern: "Blind 75" },
+    { name: "Kth Largest Element", diff: "M", pattern: "Blind 75" },
+    { name: "Meeting Rooms II", diff: "M", pattern: "Blind 75" },
+    { name: "Non-overlapping Intervals", diff: "M", pattern: "Blind 75" },
+    { name: "Number of Islands", diff: "M", pattern: "Blind 75" },
+    { name: "Clone Graph", diff: "M", pattern: "Blind 75" },
+    { name: "Pacific Atlantic Water Flow", diff: "M", pattern: "Blind 75" },
+    { name: "Course Schedule", diff: "M", pattern: "Blind 75" },
+    { name: "Number of Connected Components", diff: "M", pattern: "Blind 75" },
+    { name: "Graph Valid Tree", diff: "M", pattern: "Blind 75" }
+  ],
+  mastery: [
+    "Complete all 75 Blind 75 problems",
+    "Complete NeetCode 150 (75 new problems beyond Blind)",
+    "Average 25 min per Medium problem",
+    "Verbally explain any solution clearly for 5+ min",
+    "Solve at least 10 problems on a virtual whiteboard"
+  ],
+  milestone: "🎯 Milestone: You've completed the canonical interview prep lists. You can walk into any FAANG-level interview with confidence.",
+  tip: "💡 Order: Blind 75 first (structured), then NeetCode 150 (fill gaps), then Striver A2Z (comprehensive), then LeetCode Top Interview 150 (final polish)."
+},
+
+{
+  id: 17, filter: 'interview',
+  title: "Competitive Programming",
+  color: "#0d9488",
+  icon: "🏆",
+  interviewRating: 3,
+  tag: "Interview Prep",
+  problems: 30,
+  easy: 5, medium: 15, hard: 10,
+  topics: [
+    "Codeforces — start when Phase 13 (DP) is complete",
+    "AtCoder — better for clean math/greedy/DP; excellent editorial quality",
+    "CodeChef — monthly Long & Short contests",
+    "Rating progression: start Div 4, target Div 2 AB consistently",
+    "Upsolve: solve problems you couldn't during contest, within 48 hours",
+    "Virtual contests: replicate contest environment",
+    "CF rating 1200 = solid foundations",
+    "CF rating 1600 = strong intermediate (target for most SWE roles)",
+    "CF rating 2000+ = advanced competitive programmer",
+    "Problem difficulty: A, B (800-1400), C (1500-1800), D (1900-2200)",
+    "Time management in contests: easy problem first, read all before coding",
+    "Stress testing: brute force vs optimized solution comparison"
+  ],
+  patterns: [
+    "A/B problems in 5-10 min each",
+    "Spend 20-30 min on C before moving",
+    "Always attempt D even if you can only partially solve",
+    "Upsolve everything you couldn't during contest"
+  ],
+  mistakes: [
+    "Starting CP too early (before solid DSA foundation)",
+    "Abandoning CP after a few bad contests",
+    "Not upsolving — just participating isn't enough",
+    "Obsessing over rating instead of learning",
+    "Only practicing easy problems"
+  ],
+  leetcode: [
+    { name: "CF Div4 Practice Set (10 rounds)", diff: "E", pattern: "Contest" },
+    { name: "CF Div3 Practice Set (10 rounds)", diff: "M", pattern: "Contest" },
+    { name: "AtCoder ABC (10 rounds)", diff: "M", pattern: "Contest" },
+    { name: "CF Upsolve: B+C problems", diff: "M", pattern: "Upsolve" },
+    { name: "Virtual contest: Div2 every week", diff: "H", pattern: "Contest" },
+    { name: "CF Educational Rounds", diff: "M", pattern: "Learning contests" },
+    { name: "LeetCode Weekly Contest", diff: "M", pattern: "Contest simulation" },
+    { name: "LeetCode Biweekly Contest", diff: "M", pattern: "Contest simulation" },
+    { name: "CSES Problem Set (100 problems)", diff: "H", pattern: "Reference set" },
+    { name: "Codeforces 1600-rated D problems (10)", diff: "H", pattern: "Advanced" }
+  ],
+  mastery: [
+    "Solve Div4 A,B in under 15 minutes total",
+    "Consistently solve Div3 A, B, C",
+    "Reach CF rating 1200+ within 3 months of starting",
+    "Complete 50+ Codeforces rounds (virtual + real)",
+    "Upsolve at least 20 problems beyond your comfort zone"
+  ],
+  milestone: "🎯 Milestone: Competitive programming trains speed, precision, and edge-case thinking. Even CF 1400-1600 rated problems are harder than most FAANG Hard problems.",
+  tip: "💡 Start: After Phase 13 (DP). Frequency: 2-3 contests per week. CSES Problem Set is one of the best curated problem sets — treat it as a curriculum."
+},
+
+{
+  id: 18, filter: 'interview',
+  title: "Real-World Engineering Applications",
+  color: "#2563eb",
+  icon: "🏗️",
+  interviewRating: 4,
+  tag: "Interview Prep",
+  problems: 0,
+  easy: 0, medium: 0, hard: 0,
+  topics: [
+    "HashMap → Database hash indexes, Redis key-value stores, hash sharding",
+    "BST / B-Tree → MySQL B-Tree indexes, range queries, ORDER BY optimization",
+    "Heap → OS process scheduling, priority queues in job schedulers (Kafka)",
+    "Graph → Social networks (LinkedIn, Twitter follow graph), Maps (Dijkstra in Google Maps)",
+    "Trie → Google autocomplete, DNS resolution, IP routing tables",
+    "BFS → Web crawlers (breadth-first discovery), social network degrees of separation",
+    "DFS → File system traversal, dependency resolution (npm, Maven)",
+    "Sliding Window → Network rate limiting, streaming analytics",
+    "DP → Spell checkers (edit distance), compiler optimization, shortest routes",
+    "Consistent Hashing → Load balancers, distributed caches (used in Dynamo, Cassandra)",
+    "Bloom Filters → Checking if URL was visited (web crawlers), spam filters",
+    "LSM Trees → LevelDB, RocksDB, Cassandra write-optimized storage",
+    "LRU Cache → CPU cache eviction, browser cache, CDN cache",
+    "Union-Find → Network connectivity, social graph clustering",
+    "Topological Sort → Build systems (Make, Gradle), deployment ordering",
+    "Segment Trees / BITs → Analytics dashboards, time-series databases"
+  ],
+  patterns: [
+    "System design = choosing the right data structures for scale",
+    "Every DB index = some form of tree or hash",
+    "Every cache = some eviction policy (LRU, LFU, ARC)",
+    "Every distributed system uses hashing for partitioning",
+    "Streaming systems = sliding window or approximate algorithms"
+  ],
+  mistakes: [
+    "Memorizing algorithms without understanding why they work at scale",
+    "Not connecting LeetCode solutions to real-world analogs",
+    "Ignoring space-time tradeoffs in system design",
+    "Thinking B-Trees are just BSTs (they have larger branching factor for disk I/O)"
+  ],
+  leetcode: [],
+  mastery: [
+    "For each major DS, name one real production system that uses it",
+    "Explain why B-Trees are used for DB indexes instead of BSTs",
+    "Describe how Google Maps uses Dijkstra at scale",
+    "Explain consistent hashing and why it's better than simple modulo",
+    "Describe the LRU eviction policy and why browsers use it"
+  ],
+  milestone: "🎯 Milestone: You can discuss DSA in system design interviews. You connect algorithms to real engineering problems.",
+  tip: "💡 This phase is crucial for senior engineer interviews and system design rounds. Read 'Designing Data-Intensive Applications' (Kleppmann) alongside this phase."
+},
+
+{
+  id: 19, filter: 'interview',
+  title: "Engineering Projects",
+  color: "#16a34a",
+  icon: "🚀",
+  interviewRating: 4,
+  tag: "Interview Prep",
+  problems: 0,
+  easy: 0, medium: 0, hard: 0,
+  topics: [
+    "Project 1 (Beginner): In-memory Key-Value Store — HashMap, LRU eviction, TTL expiry",
+    "Project 2 (Beginner): Text Autocomplete Engine — Trie with top-k frequency suggestions",
+    "Project 3 (Intermediate): Graph-based Social Network — friends, BFS degree-of-separation, DFS communities",
+    "Project 4 (Intermediate): Job Scheduler — Priority Queue, task dependencies (Topological Sort)",
+    "Project 5 (Intermediate): Campus Navigation System — Dijkstra, shortest path visualization",
+    "Project 6 (Advanced): Distributed Rate Limiter — Sliding window, token bucket algorithm",
+    "Project 7 (Advanced): Search Engine (mini) — Inverted index, TF-IDF, Trie prefix search",
+    "Project 8 (Advanced): Route Optimization — TSP approximation, Christofides, A* search",
+    "Project 9 (Expert): Recommendation System — Collaborative filtering, graph-based (random walk)",
+    "Project 10 (Expert): Distributed Task Queue — Consistent hashing, priority queues, Bellman-Ford"
+  ],
+  patterns: [
+    "Start with a simple data structure at the core",
+    "Add real-world constraints: concurrency, persistence, scale",
+    "Write tests for edge cases you learned from LeetCode",
+    "Profile and optimize using complexity knowledge"
+  ],
+  mistakes: [
+    "Over-engineering before getting basic version working",
+    "No README / poor documentation",
+    "Not writing any tests",
+    "Ignoring edge cases you already know from LeetCode"
+  ],
+  leetcode: [],
+  mastery: [
+    "Complete at least 3 projects from the list",
+    "Demonstrate O(1) LRU cache in a live demo",
+    "Show Dijkstra visualization with real city data",
+    "Build Trie autocomplete with 10K word dictionary",
+    "Present projects professionally in portfolio"
+  ],
+  milestone: "🎯 Milestone: Your GitHub demonstrates DSA knowledge applied to real systems. Interviewers can see you build, not just solve puzzles.",
+  tip: "💡 Projects are critical for converting interview success into job offers. They show you can apply DSA in real software, not just on a whiteboard."
+},
+
+{
+  id: 20, filter: 'interview',
+  title: "Elite Interview Preparation",
+  color: "#dc2626",
+  icon: "👑",
+  interviewRating: 5,
+  tag: "Interview Prep",
+  problems: 50,
+  easy: 5, medium: 20, hard: 25,
+  topics: [
+    "FAANG target: 400+ LeetCode (Easy:100, Medium:220, Hard:80), 50+ contests",
+    "HFT firms (Jane Street, Citadel, DE Shaw): heavy algorithms, quantitative reasoning, math-heavy",
+    "Top product unicorns (Stripe, Airbnb, Uber, Pinterest): system design + algorithms",
+    "Service companies (Infosys, TCS, Wipro): DSA basics + OOP + SQL",
+    "Behavioral: STAR method, 5 leadership stories, 5 technical challenge stories",
+    "Mock interviews: interviewing.io, Pramp, peer mocks (at least 20 sessions)",
+    "Time pressure training: solve problems with 45 min timer",
+    "Think aloud practice: narrate every thought during solving",
+    "Communication: explain brute force first, optimize step by step",
+    "Resume DSA signals: competitive rating, GitHub projects, technical blog",
+    "System Design preparation alongside DSA (for senior roles)",
+    "OOP Design: design patterns (Factory, Observer, Strategy) for interviews",
+    "SQL for technical interviews: JOINs, window functions, aggregations",
+    "Behavioral for engineers: growth mindset, ownership, bias for action"
+  ],
+  patterns: [
+    "Interview = Understand → Brute force → Optimize → Code → Test",
+    "Always agree on examples before coding",
+    "State complexity before the interviewer asks",
+    "Ask clarifying questions naturally (like a real engineer would)"
+  ],
+  mistakes: [
+    "Jumping to code without understanding",
+    "Not clarifying ambiguities",
+    "Silent coding — interviewers need to hear you think",
+    "Giving up when stuck without asking for a hint gracefully",
+    "Not testing your code on the example"
+  ],
+  leetcode: [
+    { name: "Hard DP: Best Time to Buy Stock IV", diff: "H", pattern: "State machine DP" },
+    { name: "Hard Graph: Alien Dictionary", diff: "H", pattern: "Topological sort" },
+    { name: "Hard Tree: Binary Tree Max Path Sum", diff: "H", pattern: "Tree DP" },
+    { name: "Hard Heap: Merge K Sorted Lists", diff: "H", pattern: "k-way heap" },
+    { name: "Hard String: Regular Expression", diff: "H", pattern: "String DP" },
+    { name: "Hard Array: Median of Two Arrays", diff: "H", pattern: "Binary search" },
+    { name: "Hard Backtrack: N-Queens", diff: "H", pattern: "Constraint satisfaction" },
+    { name: "Hard Interval: Minimum Windows", diff: "H", pattern: "Sliding window" },
+    { name: "Hard Graph: Word Ladder II", diff: "H", pattern: "BFS+Backtrack" },
+    { name: "Hard Design: LFU Cache", diff: "H", pattern: "HashMap+DLL+freq" },
+    { name: "Hard DP: Burst Balloons", diff: "H", pattern: "Interval DP" },
+    { name: "Hard DP: Palindrome Partitioning II", diff: "H", pattern: "DP" },
+    { name: "Hard Graph: Critical Connections", diff: "H", pattern: "Tarjan bridge" },
+    { name: "Hard Array: Trapping Rain Water", diff: "H", pattern: "Multi-approach" },
+    { name: "Hard Greedy: Candy", diff: "H", pattern: "Two-pass greedy" },
+    { name: "Hard Stack: Basic Calculator III", diff: "H", pattern: "Recursive stack" },
+    { name: "Hard Tree: Serialize/Deserialize", diff: "H", pattern: "BFS encode" },
+    { name: "Hard DP: Edit Distance", diff: "H", pattern: "LCS variant" },
+    { name: "Hard BST: Recover BST", diff: "H", pattern: "Morris inorder" },
+    { name: "Hard Bit: Minimum XOR Sum", diff: "H", pattern: "Bitmask DP" },
+    { name: "Hard Heap: Sliding Window Median", diff: "H", pattern: "Two heaps" },
+    { name: "Hard Trie: Word Search II", diff: "H", pattern: "Trie+DFS" },
+    { name: "Hard Graph: Reconstruct Itinerary", diff: "H", pattern: "Euler path" },
+    { name: "Hard DP: Russian Doll Envelopes", diff: "H", pattern: "LIS 2D" },
+    { name: "Hard BS: Count of Range Sum", diff: "H", pattern: "Divide+conquer" }
+  ],
+  mastery: [
+    "Solve 25 Hard problems comfortably (< 50 min each)",
+    "Complete 20 real mock interviews (Pramp / interviewing.io)",
+    "Achieve LeetCode contest rating 1800+",
+    "Achieve Codeforces rating 1600+",
+    "Verbal explanation of any solution, no hesitation"
+  ],
+  milestone: "🏆 FINAL MILESTONE: You are interview-ready for any top-tier tech company. You've built deep understanding, pattern recognition, and communication skills. Go get that offer.",
+  tip: "🎯 FAANG threshold: 400 LC (100E/220M/80H) + strong communication + system design basics. HFT: add math competitions background. Product unicorns: add 1-2 strong system design projects."
+}
+];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let state = {};
+
+function getTopicKey(phaseId, idx) { return `p${phaseId}_t${idx}`; }
+function getProblemKey(phaseId, idx) { return `p${phaseId}_pr${idx}`; }
+function getMasteryKey(phaseId, idx) { return `p${phaseId}_m${idx}`; }
+
+// Load progress from API
+async function loadProgress() {
+  if (!authToken) return;
+  
+  try {
+    const data = await apiCall('/progress');
+    state = data.progress || {};
+    renderAll('all');
+  } catch (error) {
+    console.error('Failed to load progress:', error);
+    if (error.message.includes('401') || error.message.includes('403')) {
+      logout();
+    }
+  }
+}
+
+// Save progress to API
+async function saveProgress() {
+  if (!authToken) return;
+  
+  try {
+    const progress = [];
+    
+    Object.keys(state).forEach(key => {
+      if (state[key]) {
+        const match = key.match(/^p(\d+)_(t|pr|m)(\d+)$/);
+        if (match) {
+          const [, phaseId, itemType, itemIndex] = match;
+          const itemTypeMap = { 't': 'topic', 'pr': 'problem', 'm': 'mastery' };
+          progress.push({
+            phaseId: parseInt(phaseId),
+            itemType: itemTypeMap[itemType],
+            itemIndex: parseInt(itemIndex),
+            isCompleted: true
+          });
+        }
+      }
+    });
+    
+    await apiCall('/progress/bulk', 'POST', { progress });
+  } catch (error) {
+    console.error('Failed to save progress:', error);
+    if (error.message.includes('401') || error.message.includes('403')) {
+      logout();
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+function stars(n) {
+  let s = '';
+  for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= n ? '' : 'empty'}">★</span>`;
+  return `<div class="interview-stars">${s}</div>`;
+}
+
+function renderPhase(p) {
+  const totalItems = p.topics.length + p.leetcode.length + p.mastery.length;
+
+  let done = 0;
+  p.topics.forEach((_,i) => { if(state[getTopicKey(p.id,i)]) done++; });
+  p.leetcode.forEach((_,i) => { if(state[getProblemKey(p.id,i)]) done++; });
+  p.mastery.forEach((_,i) => { if(state[getMasteryKey(p.id,i)]) done++; });
+
+  const pct = totalItems > 0 ? Math.round(done / totalItems * 100) : 0;
+  const isComplete = pct === 100;
+
+  const topicsHtml = p.topics.map((t,i) => {
+    const done = state[getTopicKey(p.id,i)];
+    return `<div class="check-item ${done?'done':''}" onclick="toggleItem('topic',${p.id},${i})">
+      <div class="check-box">${done?'✓':''}</div>
+      <div class="check-text">${t}</div>
+    </div>`;
+  }).join('');
+
+  const masteryHtml = p.mastery.map((m,i) => {
+    const done = state[getMasteryKey(p.id,i)];
+    return `<div class="check-item ${done?'done':''}" onclick="toggleItem('mastery',${p.id},${i})">
+      <div class="check-box">${done?'✓':''}</div>
+      <div class="check-text">${m}</div>
+    </div>`;
+  }).join('');
+
+  const patternsHtml = p.patterns.map(pt => `<div class="check-item">
+    <div class="check-box" style="border-color:${p.color};"></div>
+    <div class="check-text">${pt}</div>
+  </div>`).join('');
+
+  const mistakesHtml = p.mistakes.map(m => `<div class="check-item">
+    <div class="check-box" style="border-color:#f43f5e;"></div>
+    <div class="check-text" style="color:#fca5a5">${m}</div>
+  </div>`).join('');
+
+  const problemsHtml = p.leetcode.map((prob, i) => {
+    const done = state[getProblemKey(p.id,i)];
+    return `<div class="problem-item ${done?'done':''}" onclick="toggleItem('problem',${p.id},${i})">
+      <div class="problem-check">${done?'✓':''}</div>
+      <span class="problem-diff diff-${prob.diff}">${prob.diff === 'E' ? 'Easy' : prob.diff === 'M' ? 'Med' : 'Hard'}</span>
+      <span class="problem-name">${prob.name}</span>
+      <span class="problem-pattern">${prob.pattern}</span>
+    </div>`;
+  }).join('');
+
+  const milestoneHtml = p.milestone ? `<div class="milestone-block"><strong>✨ Milestone</strong><br>${p.milestone.replace('🎯 Milestone: ','')}</div>` : '';
+  const warningHtml = p.warning ? `<div class="warning-block">⚠️ ${p.warning.replace('⚠️ ','')}</div>` : '';
+  const tipHtml = p.tip ? `<div class="tip-block">💡 ${p.tip.replace('💡 ','')}</div>` : '';
+
+  const problemStatsHtml = p.problems > 0 ? `
+    <div class="section-block">
+      <div class="section-label">Problem Stats</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <div class="stat-pill"><strong>${p.problems}</strong> Total Problems</div>
+        ${p.easy > 0 ? `<div class="stat-pill" style="color:#34d399"><strong>${p.easy}</strong> Easy</div>` : ''}
+        ${p.medium > 0 ? `<div class="stat-pill" style="color:#fbbf24"><strong>${p.medium}</strong> Medium</div>` : ''}
+        ${p.hard > 0 ? `<div class="stat-pill" style="color:#fb7185"><strong>${p.hard}</strong> Hard</div>` : ''}
+      </div>
+    </div>` : '';
+
+  return `
+  <div class="connector"></div>
+  <div class="phase-card ${isComplete?'completed':''}" id="phase-${p.id}" data-filter="${p.filter}">
+    <div class="phase-header" onclick="togglePhase(${p.id})">
+      <div class="phase-number" style="background:${p.color}22;color:${p.color};">
+        ${p.icon}
+      </div>
+      <div class="phase-info">
+        <div class="phase-title">
+          <span class="phase-label-tag" style="background:${p.color}22;color:${p.color}">Phase ${p.id}</span>
+          ${p.title}
+          ${isComplete ? '<span style="color:var(--emerald);font-size:14px">✓ Complete</span>' : ''}
+        </div>
+        <div class="phase-meta">
+          ${p.problems > 0 ? `<span class="tag tag-lc">💻 ${p.problems} problems</span>` : ''}
+          ${p.easy > 0 ? `<span class="tag tag-easy">E:${p.easy}</span>` : ''}
+          ${p.medium > 0 ? `<span class="tag tag-medium">M:${p.medium}</span>` : ''}
+          ${p.hard > 0 ? `<span class="tag tag-hard">H:${p.hard}</span>` : ''}
+          <span class="tag tag-star">Interview ${stars(p.interviewRating)}</span>
+        </div>
+      </div>
+      <div class="phase-completion">
+        <div>
+          <div class="mini-progress">
+            <div class="mini-progress-fill" style="width:${pct}%;background:${p.color}"></div>
+          </div>
+          <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:2px">${pct}%</div>
+        </div>
+        <button class="check-all-btn" onclick="event.stopPropagation();checkAll(${p.id})">✓ All</button>
+      </div>
+      <div class="phase-chevron">▾</div>
+    </div>
+
+    <div class="phase-body">
+      <div class="section-grid">
+
+        <div class="section-block">
+          <div class="section-label">Topics to Learn</div>
+          <div class="checklist">${topicsHtml}</div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-label">Mastery Checklist</div>
+          <div class="checklist">${masteryHtml}</div>
+          ${milestoneHtml}
+          ${tipHtml}
+          ${warningHtml}
+        </div>
+
+        ${p.patterns.length > 0 ? `
+        <div class="section-block">
+          <div class="section-label">Problem-Solving Patterns</div>
+          <div class="checklist">${patternsHtml}</div>
+        </div>` : ''}
+
+        ${p.mistakes.length > 0 ? `
+        <div class="section-block">
+          <div class="section-label">Common Mistakes ⚠️</div>
+          <div class="checklist">${mistakesHtml}</div>
+        </div>` : ''}
+
+        ${problemStatsHtml}
+
+      </div>
+
+      ${p.leetcode.length > 0 ? `
+      <div style="margin-top:16px">
+        <div class="section-label" style="margin-bottom:10px">LeetCode Problems</div>
+        <div class="problem-list">${problemsHtml}</div>
+      </div>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderAll(filter) {
+  const container = document.getElementById('phases-container');
+  let html = '';
+  phases.forEach(p => {
+    const card = renderPhase(p);
+    if (!filter || filter === 'all' || p.filter === filter) {
+      html += card;
+    }
+  });
+  container.innerHTML = html;
+  updateDashboard();
+}
+
+// ═══════════════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════════════
+function togglePhase(id) {
+  const card = document.getElementById(`phase-${id}`);
+  card.classList.toggle('open');
+}
+
+async function toggleItem(type, phaseId, idx) {
+  const key = type === 'topic' ? getTopicKey(phaseId, idx)
+    : type === 'problem' ? getProblemKey(phaseId, idx)
+    : getMasteryKey(phaseId, idx);
+
+  state[key] = !state[key];
+  await saveProgress();
+
+  // Re-render only this phase
+  const p = phases.find(ph => ph.id === phaseId);
+  const card = document.getElementById(`phase-${phaseId}`);
+  const wasOpen = card.classList.contains('open');
+  const newHtml = renderPhase(p);
+  const tmp = document.createElement('div');
+  tmp.innerHTML = newHtml;
+  const newCard = tmp.querySelector(`#phase-${phaseId}`);
+  if (wasOpen) newCard.classList.add('open');
+  card.parentNode.replaceChild(newCard, card);
+
+  updateDashboard();
+  checkCelebration(p);
+}
+
+async function checkAll(phaseId) {
+  const p = phases.find(ph => ph.id === phaseId);
+  const totalItems = p.topics.length + p.leetcode.length + p.mastery.length;
+  // Check if already all done
+  let allDone = true;
+  p.topics.forEach((_,i) => { if(!state[getTopicKey(phaseId,i)]) allDone = false; });
+  p.leetcode.forEach((_,i) => { if(!state[getProblemKey(phaseId,i)]) allDone = false; });
+  p.mastery.forEach((_,i) => { if(!state[getMasteryKey(phaseId,i)]) allDone = false; });
+
+  const setTo = !allDone;
+  p.topics.forEach((_,i) => { state[getTopicKey(phaseId,i)] = setTo; });
+  p.leetcode.forEach((_,i) => { state[getProblemKey(phaseId,i)] = setTo; });
+  p.mastery.forEach((_,i) => { state[getMasteryKey(phaseId,i)] = setTo; });
+  await saveProgress();
+
+  const card = document.getElementById(`phase-${phaseId}`);
+  const wasOpen = card.classList.contains('open');
+  const newHtml = renderPhase(p);
+  const tmp = document.createElement('div');
+  tmp.innerHTML = newHtml;
+  const newCard = tmp.querySelector(`#phase-${phaseId}`);
+  if (wasOpen) newCard.classList.add('open');
+  card.parentNode.replaceChild(newCard, card);
+
+  updateDashboard();
+  if (setTo) launchConfetti();
+}
+
+function filterPhases(filter, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll(filter);
+}
+
+async function resetAll() {
+  if (!confirm('Reset ALL progress? This cannot be undone.')) return;
+  state = {};
+  try {
+    await apiCall('/progress', 'DELETE');
+  } catch (error) {
+    console.error('Failed to reset progress:', error);
+  }
+  renderAll('all');
+  document.querySelectorAll('.filter-tab').forEach((t,i) => { if(i===0) t.classList.add('active'); else t.classList.remove('active'); });
+}
+
+// ═══════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════
+function updateDashboard() {
+  let totalTopics = 0, doneTopics = 0;
+  let totalProblems = 0, doneProblems = 0;
+  let donePhases = 0;
+
+  phases.forEach(p => {
+    let phTotal = p.topics.length + p.leetcode.length + p.mastery.length;
+    let phDone = 0;
+    totalTopics += p.topics.length;
+    totalProblems += p.leetcode.length;
+    p.topics.forEach((_,i) => { if(state[getTopicKey(p.id,i)]) { doneTopics++; phDone++; } });
+    p.leetcode.forEach((_,i) => { if(state[getProblemKey(p.id,i)]) { doneProblems++; phDone++; } });
+    p.mastery.forEach((_,i) => { if(state[getMasteryKey(p.id,i)]) phDone++; });
+    if (phTotal > 0 && phDone === phTotal) donePhases++;
+  });
+
+  const overall = totalTopics + totalProblems;
+  const overallDone = doneTopics + doneProblems;
+  const pct = overall > 0 ? Math.round(overallDone / overall * 100) : 0;
+
+  document.getElementById('doneTopics').textContent = doneTopics;
+  document.getElementById('totalTopics').textContent = totalTopics;
+  document.getElementById('doneProblems').textContent = doneProblems;
+  document.getElementById('totalProblems').textContent = totalProblems;
+  document.getElementById('donePhases').textContent = donePhases;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('mainProgressBar').style.width = pct + '%';
+
+  const levels = [
+    [0, '🌱 Seedling'],
+    [5, '🌿 Sprout'],
+    [15, '🏃 Learner'],
+    [30, '⚡ Builder'],
+    [45, '🎯 Problem Solver'],
+    [60, '🔥 Competent'],
+    [75, '💎 Advanced'],
+    [88, '🚀 Expert'],
+    [95, '👑 Elite'],
+    [100, '🏆 LEGEND']
+  ];
+  const level = levels.filter(l => pct >= l[0]).pop();
+  document.getElementById('levelBadge').textContent = level[1];
+}
+
+// ═══════════════════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════════════════
+let confettiActive = false;
+
+function checkCelebration(p) {
+  // Check if phase is newly complete
+  const totalItems = p.topics.length + p.leetcode.length + p.mastery.length;
+  let done = 0;
+  p.topics.forEach((_,i) => { if(state[getTopicKey(p.id,i)]) done++; });
+  p.leetcode.forEach((_,i) => { if(state[getProblemKey(p.id,i)]) done++; });
+  p.mastery.forEach((_,i) => { if(state[getMasteryKey(p.id,i)]) done++; });
+  if (done === totalItems && totalItems > 0) launchConfetti();
+}
+
+function launchConfetti() {
+  if (confettiActive) return;
+  confettiActive = true;
+  const canvas = document.getElementById('confetti');
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: Math.random() * 6 + 3,
+    d: Math.random() * 2 + 1,
+    color: ['#6366f1','#8b5cf6','#10b981','#f59e0b','#06b6d4','#f43f5e'][Math.floor(Math.random()*6)],
+    tilt: Math.random() * 20 - 10,
+    tiltA: Math.random() * 0.2 - 0.1,
+    gravity: Math.random() * 0.5 + 0.3
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.tilt += p.tiltA;
+      p.y += p.gravity + Math.sin(frame * 0.05 + p.d) * 0.5;
+      p.x += Math.sin(frame * 0.02 + p.d) * 1.5;
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.tilt * Math.PI / 180);
+      ctx.fillRect(-p.r, -p.r, p.r*2, p.r*2);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 180) requestAnimationFrame(draw);
+    else {
+      canvas.style.display = 'none';
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confettiActive = false;
+    }
+  }
+  draw();
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+initAuth();
+</script>
+</body>
+</html>
