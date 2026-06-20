@@ -11,6 +11,64 @@ A comprehensive Data Structures and Algorithms learning roadmap with cloud-based
 - **Progress Dashboard**: Real-time tracking of topics, problems, and phases
 - **Beautiful UI**: Modern dark theme with animations and confetti celebrations
 
+## Study Plan Sources & References
+
+This comprehensive DSA roadmap is synthesized from multiple authoritative sources and community-curated resources:
+
+### Problem Lists & Sheets Referenced
+
+**Blind 75**
+- Curated by a Facebook engineer
+- Widely circulated on Blind (the professional networking app)
+- Focuses on the most frequently asked interview questions across FAANG companies
+- Covers essential patterns that appear repeatedly in technical interviews
+
+**NeetCode 150**
+- Created by NeetCode (popular YouTube channel: youtube.com/@NeetCode)
+- Also available at neetcode.io
+- Builds upon Blind 75 with additional problems
+- Organized by patterns and data structures
+- Includes video explanations for each problem
+
+**Striver A2Z DSA Sheet**
+- Created by Striver / TakeUForward (YouTube channel: youtube.com/@takeUforward)
+- Comprehensive sheet covering 450+ problems
+- Structured learning path from basics to advanced
+- Includes both theory and practice problems
+- Popular in the Indian competitive programming community
+
+**LeetCode Top Interview 150**
+- Official LeetCode curated list
+- Based on actual interview questions from top tech companies
+- Categorized by topic and difficulty
+- Includes both Easy, Medium, and Hard problems
+
+### Broader Knowledge Base
+
+**Competitive Programming Communities**
+- Codeforces (Russian competitive programming platform)
+- AtCoder (Japanese competitive programming platform)
+- USACO (USA Computing Olympiad)
+- Problem-solving techniques and algorithms from competitive programming
+
+**FAANG Interview Prep Culture**
+- Glassdoor interview reports and salary data
+- Blind community discussions on interview experiences
+- Interviewing.io mock interview data and patterns
+- Real interview experiences from engineers at top tech companies
+
+**Standard Computer Science Curriculum**
+- CLRS (Introduction to Algorithms) - The classic algorithms textbook
+- MIT OpenCourseWare 6.006 (Introduction to Algorithms)
+- Stanford CS 161 (Design and Analysis of Algorithms)
+- Berkeley CS 170 (Efficient Algorithms and Intractable Problems)
+
+**DSA Prep Community Consensus**
+- General consensus across the DSA preparation community
+- Community-vetted learning sequences and topic ordering
+- Collective wisdom from thousands of successful interview candidates
+- Best practices for problem-solving and pattern recognition
+
 ## Tech Stack
 
 ### Backend
